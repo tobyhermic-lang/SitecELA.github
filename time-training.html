@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Flyers Time Management Trainer | SITEC English Learning Hub</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f4f7fc}*{box-sizing:border-box}
+body{margin:0}main{max-width:1040px;margin:0 auto;padding:22px}header{background:#172554;color:white;padding:18px max(20px,calc((100vw - 1000px)/2));display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header a{color:#dbeafe;text-decoration:none;font-weight:650}header strong{font-size:19px}
+h1{font-size:clamp(25px,4vw,35px);margin:16px 0 6px}h2{font-size:22px;margin:0 0 12px}
+p{line-height:1.55}.muted{color:#64748b}.card{background:white;border:1px solid #dfe7f0;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #14233d08}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;font-weight:650}
+label>input,label>select,label>textarea{display:block;width:100%;margin-top:6px}
+input,select,textarea,button{font:inherit;border-radius:9px;padding:11px;border:1px solid #b9c9dc}input,select,textarea{background:white;color:#172033}
+input[type=checkbox]{width:auto}button{border:0;background:#1d4ed8;color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e9f0ff;color:#1d4ed8}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+#timerPanel{position:sticky;top:0;z-index:5;box-shadow:0 5px 24px #17255418}
+.clock{font-size:clamp(48px,9vw,75px);font-weight:800;font-variant-numeric:tabular-nums;color:#047857}
+.track{height:11px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:10px 0 16px}
+#progress{background:#16a34a;height:100%;width:100%;transition:width .2s}
+.prompt{line-height:1.8;background:#f1f6fd;border-radius:12px;padding:16px;margin:14px 0}
+.question{padding:13px 0;border-bottom:1px solid #e5eaf2}.question p{margin:0 0 7px;font-weight:650}.question input,.question select{width:min(100%,490px)}
+.options{display:flex;gap:12px;flex-wrap:wrap}.options label{font-weight:500;border:1px solid #dbe5f1;border-radius:8px;padding:8px 12px;cursor:pointer}
+.options label input{margin-right:5px}.pictureRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pic{padding:20px 9px;text-align:center;background:#e9f6ff;border-radius:12px;font-size:48px}
+.pic small{display:block;font-size:14px;color:#37526f}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #dbe5f1}
+#report details{margin:12px 0;border:1px solid #dce7f2;border-radius:10px;padding:12px}
+.good{color:#15803d}.bad{color:#b91c1c}
+@media(max-width:650px){main{padding:14px}.card{padding:16px}.grid{grid-template-columns:1fr}.pictureRow{grid-template-columns:1fr 1fr 1fr}.pic{font-size:35px}header{padding:14px 18px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><a href="./index.html">← English Learning Hub</a><strong>⏱ Flyers Time Management Trainer</strong></header>
+<main>
+<h1>A2 Flyers · Reading & Writing</h1>
+<p class="muted">Seven independently timed parts. Original practice questions, automatic marking for Parts 1–6, and teacher review for Part 7.</p>
+<section class="card" id="setup">
+<h2>Choose your practice</h2>
+<div class="grid">
+<label>Student name<input id="student" autocomplete="name" placeholder="Enter student name"></label>
+<label>Practice type<select id="mode"><option value="interactive">Interactive practice</option><option value="book">Book / paper practice</option></select></label>
+<label>Examination part<select id="part"><option value="0">All seven parts</option></select></label>
+<label>Time difficulty<select id="difficulty"><option value="1">Standard (37 min for all parts)</option><option value="1.4">Beginner (51 min 48 sec)</option><option value=".8">Advanced (29 min 36 sec)</option></select></label>
+<label>Custom time per part (minutes, optional)<input id="custom" type="number" min="0.1" max="120" step="0.1" placeholder="Use difficulty setting"></label>
+<label>Timer behavior<select id="strict"><option value="yes">Submit automatically at zero</option><option value="no">Allow overtime</option></select></label>
+</div>
+<div id="bookConfig" hidden>
+<p class="muted">Enter the books you own; one title and number of tests per line. This mode randomly picks a book/test for paper-based practice and does not reproduce copyrighted test content.</p>
+<textarea id="books" rows="4" style="width:100%">A2 Flyers 3 | 3
+A2 Flyers Mini Trainer | 2
+Cambridge Sample Papers Volume 1 | 1
+Cambridge Sample Papers Volume 2 | 1</textarea>
+</div>
+<p><button id="start">Start random practice</button></p>
+<p class="muted" style="font-size:13px">Suggested part times: 4, 3, 5, 5, 7, 5, and 8 minutes. The remaining 3 minutes of the 40-minute exam are reserved for a final review outside this trainer.</p>
+</section>
+<section class="card" id="timerPanel" hidden aria-live="polite">
+<div id="partHeading" style="font-weight:750"></div>
+<div class="row"><div class="clock" id="clock">00:00</div><span id="timerState" class="muted"></span></div>
+<div class="track"><div id="progress"></div></div>
+<div class="row"><button class="secondary" id="pause">Pause</button><button id="finish">Finish this part</button><button class="secondary" id="quit">End session</button></div>
+</section>
+<section id="work" class="card" hidden></section>
+<section id="report" class="card" hidden></section>
+</main>
+<script>
+(function(){
+'use strict';
+const get=id=>document.getElementById(id);
+const times=[4,3,5,5,7,5,8];
+const titles=['Vocabulary definitions','Conversation responses','Word-bank story','Grammar gap fill','Reading comprehension','Open cloze','Picture story writing'];
+titles.forEach((title,i)=>get('part').add(new Option('Part '+(i+1)+' — '+title,i+1)));
+const vocab=[
+['dentist','This person looks after your teeth.'],['pilot','This person flies an aeroplane.'],['bridge','People use this to cross a river.'],['library','You can borrow books from this place.'],
+['suitcase','You put clothes in this when you travel.'],['helmet','You wear this to protect your head.'],['waterfall','Water falls from a high place here.'],['calendar','This shows the days and months of the year.'],
+['mechanic','This person repairs cars.'],['museum','You can see old and interesting objects here.'],['tent','You can sleep in this when camping.'],['torch','This helps you see in the dark.'],
+['shelf','You can put books on this.'],['passenger','This person travels in a vehicle but does not drive it.'],['stadium','People watch sports here.'],
+['thermometer','This measures temperature.'],['fridge','This keeps food cold.'],['journalist','This person writes news reports.'],['desert','This is a very dry place.'],['necklace','You wear this around your neck.']
+];
+const dialogues=[
+{title:'At the sports centre',q:['What sport shall we try?','Have you played tennis before?','Where can we get a racket?','How much does it cost?','Shall we start now?'],a:['How about tennis?','Yes, last summer.','At the reception desk.','Five pounds.','Great idea!'],extra:['It was raining.','My sister is twelve.','On the wall.']},
+{title:'Planning a picnic',q:['Where shall we go?','What food should we bring?','Who is coming with us?','When shall we meet?','How will we get there?'],a:['To the park by the lake.','Some sandwiches.','My cousin Emma.','At eleven tomorrow.','By bus.'],extra:['It is very expensive.','I have finished it.','No, it is blue.']}
+];
+const themes=[
+{who:'Lucy',friend:'Ben',place:'farm',vehicle:'bus',weather:'sunny',animal:'goat',food:'apples',object:'basket',day:'Saturday',icons:['🚌','🐐','🧺']},
+{who:'Tom',friend:'Mia',place:'park',vehicle:'bike',weather:'cloudy',animal:'duck',food:'bread',object:'bag',day:'Sunday',icons:['🚲','🦆','🎒']},
+{who:'Anna',friend:'Jack',place:'beach',vehicle:'train',weather:'windy',animal:'crab',food:'sandwiches',object:'box',day:'Friday',icons:['🚆','🦀','🥪']},
+{who:'Sam',friend:'Eva',place:'forest',vehicle:'car',weather:'warm',animal:'rabbit',food:'carrots',object:'backpack',day:'Monday',icons:['🚗','🐇','🎒']}
+];
+function rand(n){return Math.floor(Math.random()*n)}
+function shuffled(items){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1),v=a[i];a[i]=a[j];a[j]=v}return a}
+function safe(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function format(s){s=Math.abs(Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function wordCount(s){return s.trim()?s.trim().split(/\s+/).length:0}
+function question(text,key,choices){return {text:text,key:key,choices:choices||null}}
+function build(part){
+ const t=themes[rand(themes.length)],qs=[];let prompt='',story=false;
+ if(part===1){
+  const chosen=shuffled(vocab).slice(0,10),choices=shuffled(chosen.map(v=>v[0]));
+  prompt='Choose the word that matches each definition.';
+  chosen.forEach(v=>qs.push(question(v[1],v[0],choices)));
+ }
+ if(part===2){
+  const d=dialogues[rand(dialogues.length)],choices=shuffled(d.a.concat(d.extra));
+  prompt='Choose the best reply. Topic: '+safe(d.title);
+  d.q.forEach((v,i)=>qs.push(question(v,d.a[i],choices)));
+ }
+ if(part===3){
+  prompt='Complete the short story using the word bank: '+safe(shuffled([t.place,t.vehicle,t.weather,t.animal,t.food,'mountain','pencils','airport']).join(', '))+'.';
+  prompt+='<div class="prompt">'+safe(t.who)+' went to the (1) ____ with '+safe(t.friend)+'. They travelled by (2) ____. The weather was (3) ____. They saw a (4) ____ and ate some (5) ____.</div>';
+  [t.place,t.vehicle,t.weather,t.animal,t.food].forEach((v,i)=>qs.push(question('Gap '+(i+1),v)));
+  qs.push(question('Choose the best title','A day out',['A day out','A difficult examination','A new computer']));
+ }
+ if(part===4){
+  prompt='Choose the best answer for each gap.';
+  const lines=[
+   ['Last '+t.day+', '+t.who+' (1) ____ to the '+t.place+'.','went',['go','went','going']],
+   ['The weather (2) ____ '+t.weather+'.','was',['were','was','is']],
+   ['There (3) ____ many people there.','were',['was','were','be']],
+   ['They saw (4) ____ '+t.animal+'.','a',['a','an','some']],
+   ['It was smaller (5) ____ a dog.','than',['then','than','that']],
+   ['They (6) ____ some '+t.food+'.','ate',['eat','ate','eating']],
+   ['Their food was (7) ____ a '+t.object+'.','in',['in','at','to']],
+   ['They stayed (8) ____ two hours.','for',['since','for','at']],
+   ['They were tired (9) ____ happy.','but',['but','because','if']],
+   ['They want (10) ____ go again.','to',['to','for','at']]
+  ];
+  prompt+='<div class="prompt">'+lines.map(v=>safe(v[0])).join(' ')+'</div>';
+  lines.forEach((v,i)=>qs.push(question('Gap '+(i+1),v[1],v[2])));
+ }
+ if(part===5){
+  prompt='<div class="prompt">Last '+safe(t.day)+', '+safe(t.who)+' and '+safe(t.friend)+' went to the '+safe(t.place)+' by '+safe(t.vehicle)+'. It was '+safe(t.weather)+'. They arrived at ten o’clock. They saw a '+safe(t.animal)+' near a tree. At noon they ate '+safe(t.food)+'. Before going home, they found a red '+safe(t.object)+' and gave it to a worker. They were very pleased.</div>';
+  [['They visited the ____.',t.place],['They travelled by ____.',t.vehicle],['The weather was ____.',t.weather],['They arrived at ____ o’clock.','ten'],['They saw a ____ near a tree.',t.animal],['At noon they ate ____.',t.food],['They gave the red '+t.object+' to a ____.','worker']].forEach(v=>qs.push(question(v[0],v[1])));
+ }
+ if(part===6){
+  prompt='<div class="prompt">Dear '+safe(t.friend)+',<br>I (1) ____ writing to tell you about my trip. I went to the '+safe(t.place)+' (2) ____ '+safe(t.day)+'. There (3) ____ lots of people there. I took some photos (4) ____ I wanted to show you. Would you like (5) ____ come with me next time?<br>'+safe(t.who)+'</div>';
+  ['am','on','were','because','to'].forEach((v,i)=>qs.push(question('Gap '+(i+1),v)));
+ }
+ if(part===7){
+  story=true;
+  prompt='Write a story of at least 20 words based on the three picture prompts. Teacher marking is required.';
+  prompt+='<div class="pictureRow">'+t.icons.map((e,i)=>'<div class="pic">'+e+'<small>Picture '+(i+1)+'</small></div>').join('')+'</div>';
+ }
+ return {part:part,prompt:prompt,qs:qs,story:story};
+}
+let queue=[],results=[],current=null,mode='interactive',remaining=0,limit=0,endAt=0,interval=null,paused=false,done=false,used=0;
+function bookCatalogue(){return get('books').value.split('\n').map(s=>{let a=s.split('|');return {name:(a[0]||'').trim(),tests:Number(a[1])}}).filter(v=>v.name&&Number.isInteger(v.tests)&&v.tests>0&&v.tests<=100)}
+function getAnswers(){return Array.from(get('work').querySelectorAll('[data-answer]')).map(e=>e.value.trim())}
+function setTimer(){
+ get('clock').textContent=(remaining<0?'-':'')+format(remaining);
+ get('clock').style.color=remaining<=30?'#b42318':remaining<=90?'#a16207':'#047857';
+ get('progress').style.width=Math.max(0,Math.min(100,remaining/limit*100))+'%';
+ get('progress').style.background=remaining<=30?'#dc2626':remaining<=90?'#ca8a04':'#16a34a';
+}
+function tick(){
+ if(paused||done)return;
+ remaining=Math.ceil((endAt-Date.now())/1000);setTimer();
+ if(remaining<=0&&get('strict').value==='yes'){
+  remaining=0;done=true;clearInterval(interval);get('pause').disabled=true;
+  if(mode==='interactive')finish(true);
+  else get('timerState').textContent='Time is up. Stop writing and enter your paper score, then finish.';
+ }
+ else if(remaining<0)get('timerState').textContent='Overtime is being recorded.';
+}
+function startPart(){
+ get('work').style.visibility='visible';
+ if(!queue.length){showReport();return}
+ const part=queue.shift();
+ current=build(part);
+ const min=Number(get('custom').value)||times[part-1]*Number(get('difficulty').value);
+ limit=Math.round(min*60);remaining=limit;endAt=Date.now()+limit*1000;used=0;done=false;paused=false;
+ get('partHeading').textContent='Part '+part+' of 7 — '+titles[part-1];
+ get('timerState').textContent='';get('pause').textContent='Pause';get('pause').disabled=false;
+ get('timerPanel').hidden=false;get('work').hidden=false;
+ if(mode==='book'){
+  let b=bookCatalogue(),item=b[rand(b.length)];
+  current.book=item.name+' — Test '+(rand(item.tests)+1);
+  get('work').innerHTML='<h2>'+safe(current.book)+'</h2><p>Open Part '+part+' in your own book and work on paper. When finished, record the result below.</p><div class="grid"><label>Questions attempted<input id="attempted" type="number" min="0" max="'+(current.qs.length||1)+'" placeholder="Number attempted"></label><label>Correct answers (optional)<input id="paperScore" type="number" min="0" max="'+(current.qs.length||1)+'" placeholder="Teacher score"></label></div>';
+ }else if(current.story){
+  get('work').innerHTML='<h2>Part 7 — Story writing</h2><p>'+current.prompt+'</p><textarea id="story" rows="9" style="width:100%" placeholder="Write your story here"></textarea><p id="wordTotal" class="muted">0 words</p>';
+  get('story').addEventListener('input',()=>get('wordTotal').textContent=wordCount(get('story').value)+' words');
+ }else{
+  get('work').innerHTML='<h2>Part '+part+'</h2><div>'+current.prompt+'</div>'+current.qs.map((q,i)=>{
+   let answer=q.choices?'<select data-answer><option value="">Choose an answer…</option>'+q.choices.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join('')+'</select>':'<input data-answer autocomplete="off" placeholder="Type your answer">';
+   return '<div class="question"><p>'+(i+1)+'. '+safe(q.text)+'</p>'+answer+'</div>';
+  }).join('');
+ }
+ setTimer();clearInterval(interval);interval=setInterval(tick,200);window.scrollTo({top:0,behavior:'instant'});
+}
+function finish(auto){
+ if(!current||current.finished)return;
+ clearInterval(interval);
+ const elapsed=Math.max(0,limit-remaining);
+ const r={part:current.part,used:elapsed,limit:limit,total:current.qs.length||1,attempted:0,score:null,details:[],book:'',story:''};
+ if(mode==='book'){
+  r.book=current.book;
+  r.attempted=Math.min(r.total,Math.max(0,Number(get('attempted').value)||0));
+  const paperScore=get('paperScore').value;
+  if(paperScore!=='')r.score=Math.min(r.attempted,Math.max(0,Number(paperScore)));
+ }else if(current.story){
+  r.story=get('story').value;r.attempted=wordCount(r.story)>0?1:0;
+ }else{
+  const answers=getAnswers();
+  r.attempted=answers.filter(Boolean).length;r.score=0;
+  current.qs.forEach((q,i)=>{
+   let ok=answers[i].toLowerCase()===q.key.toLowerCase();
+   if(ok)r.score++;
+   r.details.push({q:q.text,answer:answers[i],correct:q.key,ok:ok});
+  });
+ }
+ current.finished=true;results.push(r);
+ startPart();
+}
+function showReport(){
+ get('timerPanel').hidden=true;get('work').hidden=true;get('report').hidden=false;
+ const rows=results.map(r=>'<tr><td>'+r.part+'</td><td>'+format(r.used)+' / '+format(r.limit)+'</td><td>'+r.attempted+' / '+r.total+'</td><td>'+(r.score===null?'Teacher review':r.score+' / '+r.total)+'</td></tr>').join('');
+ const notes=results.map(r=>'<details><summary>Part '+r.part+' — review answers</summary>'+(r.book?'<p>'+safe(r.book)+'</p>':'')+(r.story?'<p>'+safe(r.story)+'</p><p>'+wordCount(r.story)+' words (teacher marking required)</p>':'')+r.details.map(d=>'<p class="'+(d.ok?'good':'bad')+'">'+(d.ok?'✓ ':'✗ ')+safe(d.q)+' — '+safe(d.answer||'Unanswered')+(d.ok?'':' | Correct: '+safe(d.correct))+'</p>').join('')+'</details>').join('');
+ get('report').innerHTML='<h2>Performance report — '+safe(get('student').value||'Student')+'</h2><table><thead><tr><th>Part</th><th>Time used / limit</th><th>Attempted</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table>'+notes+'<div class="row" style="margin-top:18px"><button id="download">Download CSV</button><button id="again" class="secondary">New practice</button></div>';
+ get('download').onclick=download;
+ get('again').onclick=()=>{get('report').hidden=true;get('setup').hidden=false;window.scrollTo(0,0)};
+ get('report').scrollIntoView({block:'start'});
+}
+function download(){
+ const rows=[['Student','Part','Seconds used','Limit seconds','Attempted','Total','Score','Book','Story']];
+ results.forEach(r=>rows.push([get('student').value,r.part,r.used,r.limit,r.attempted,r.total,r.score===null?'':r.score,r.book,r.story]));
+ const cell=value=>{let v=String(value??'');if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const csv='\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='flyers-time-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+get('mode').onchange=()=>get('bookConfig').hidden=get('mode').value!=='book';
+get('start').onclick=()=>{
+ if(get('custom').value&&!get('custom').checkValidity()){get('custom').reportValidity();return}
+ if(get('mode').value==='book'&&!bookCatalogue().length){alert('Add a book title and valid test count first.');return}
+ clearInterval(interval);results=[];mode=get('mode').value;
+ queue=get('part').value==='0'?[1,2,3,4,5,6,7]:[Number(get('part').value)];
+ get('setup').hidden=true;get('report').hidden=true;startPart();
+};
+get('finish').onclick=()=>finish(false);
+get('pause').onclick=()=>{
+ if(done)return;
+ if(paused){paused=false;endAt=Date.now()+remaining*1000;get('pause').textContent='Pause';get('work').style.visibility='visible';get('timerState').textContent='';}
+ else{remaining=Math.ceil((endAt-Date.now())/1000);paused=true;get('pause').textContent='Resume';get('work').style.visibility='hidden';get('timerState').textContent='Paused';}
+};
+get('quit').onclick=()=>{if(confirm('End this session and show your results so far?')){clearInterval(interval);queue=[];if(current&&!current.finished)finish(false);else showReport()}};
+})();
+</script>
+</body></html>
