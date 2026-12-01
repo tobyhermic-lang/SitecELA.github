@@ -113,9 +113,9 @@ function build(part){
   d.q.forEach((v,i)=>qs.push(question(v,d.a[i],choices)));
  }
  if(part===3){
-  const words=shuffled([t.place,t.vehicle,t.weather,t.animal,t.food,'mountain','pencils','airport','cold','looked']);
+  const words=shuffled([t.place,t.vehicle,t.weather,t.animal,t.food,'pencils','airport','looked','quickly','forgot']);
   prompt='Read the story. Choose five words from the box to complete the gaps. There are five extra words.'+'<div class="word-bank"><strong>Word bank</strong><div class="word-bank-grid">'+words.map(w=>'<span>'+safe(w)+'</span>').join('')+'</div></div>';
-  prompt+='<div class="prompt">'+safe(t.who)+' went to the (1) ____ with '+safe(t.friend)+'. They were excited about their trip. They travelled by (2) ____. When they arrived, the weather was (3) ____. They saw ' + (/^[aeiou]/i.test(t.animal)?'an':'a') + ' (4) ____ and later sat down together to eat some (5) ____. They took photos before leaving.</div>';
+  prompt+='<div class="prompt">'+safe(t.who)+' and '+safe(t.friend)+' had been looking forward to their day out all week. They packed their things the night before and got up early because they wanted to spend as much time as possible at the (1) ____. '+safe(({farm:'They wanted to see how people looked after the animals.',park:'They wanted to enjoy the public gardens.',beach:'They hoped to play beside the sea.',forest:'They wanted to walk among the trees.'})[t.place])+' They travelled by (2) ____ and talked about what they hoped to see on the way.<br><br>When they arrived, the weather was (3) ____. They followed a little path away from the entrance. Suddenly, they noticed '+(/^[aeiou]/i.test(t.animal)?'an':'a')+' (4) ____ nearby and stopped to watch it for a while. They were careful not to frighten it.<br><br>At lunchtime, they found a quiet place to sit and opened their bags. They ate some (5) ____ and drank some water. Before leaving, they took several photographs. They were tired when they got home, but both agreed that it had been a wonderful day.</div>';
   [t.place,t.vehicle,t.weather,t.animal,t.food].forEach((v,i)=>qs.push(question('Gap '+(i+1),v)));
   qs.push(question('Choose the best title','A day out',['A day out','A difficult examination','A new computer']));
  }
