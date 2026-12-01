@@ -29,6 +29,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #report details{margin:12px 0;border:1px solid #dce7f2;border-radius:10px;padding:12px}
 .good{color:#15803d}.bad{color:#b91c1c}
 @media(max-width:650px){main{padding:14px}.card{padding:16px}.grid{grid-template-columns:1fr}.pictureRow{grid-template-columns:1fr 1fr 1fr}.pic{font-size:35px}header{padding:14px 18px}table{font-size:13px}}
+.dialogue-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.dialogue-bank{position:sticky;top:12px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;overflow-wrap:anywhere}.dialogue-layout select{width:auto;min-width:90px;max-width:100%}.dialogue-bank p{margin:0 0 14px;line-height:1.5}@media(max-width:520px){.dialogue-layout{gap:8px}.dialogue-bank{padding:8px}.dialogue-layout{font-size:14px}.dialogue-layout .question{padding:8px}}
 </style>
 </head>
 <body>
@@ -182,6 +183,9 @@ function startPart(){
  }else if(current.story){
   get('work').innerHTML='<h2>Part 7 — Story writing</h2><p>'+current.prompt+'</p><textarea id="story" rows="9" style="width:100%" placeholder="Write your story here"></textarea><p id="wordTotal" class="muted">0 words</p>';
   get('story').addEventListener('input',()=>get('wordTotal').textContent=wordCount(get('story').value)+' words');
+ }else if(part===2){
+  const choices=current.qs[0].choices;
+  get('work').innerHTML='<h2>Part 2 — Conversation</h2><p>'+current.prompt+'</p><div class="dialogue-layout"><div><h3>Questions</h3>'+current.qs.map((q,i)=>'<div class="question"><p>'+ (i+1)+'. '+safe(q.text)+'</p><select data-answer aria-label="Answer for question '+(i+1)+'"><option value="">Choose letter…</option>'+choices.map((v,j)=>'<option value="'+safe(v)+'">'+String.fromCharCode(65+j)+'</option>').join('')+'</select></div>').join('')+'</div><aside class="dialogue-bank"><h3>Responses</h3>'+choices.map((v,j)=>'<p><strong>'+String.fromCharCode(65+j)+'.</strong> '+safe(v)+'</p>').join('')+'</aside></div>';
  }else{
   get('work').innerHTML='<h2>Part '+part+'</h2><div>'+current.prompt+'</div>'+current.qs.map((q,i)=>{
    let answer=q.choices?'<select data-answer><option value="">Choose an answer…</option>'+q.choices.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join('')+'</select>':'<input data-answer autocomplete="off" placeholder="Type your answer">';
