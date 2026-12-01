@@ -109,7 +109,7 @@ function build(part){
  }
  if(part===3){
   prompt='Complete the short story using the word bank: '+safe(shuffled([t.place,t.vehicle,t.weather,t.animal,t.food,'mountain','pencils','airport']).join(', '))+'.';
-  prompt+='<div class="prompt">'+safe(t.who)+' went to the (1) ____ with '+safe(t.friend)+'. They travelled by (2) ____. The weather was (3) ____. They saw a (4) ____ and ate some (5) ____.</div>';
+  prompt+='<div class="prompt">'+safe(t.who)+' went to the (1) ____ with '+safe(t.friend)+'. They travelled by (2) ____. The weather was (3) ____. They saw ' + (/^[aeiou]/i.test(t.animal)?'an':'a') + ' (4) ____ and ate some (5) ____.</div>';
   [t.place,t.vehicle,t.weather,t.animal,t.food].forEach((v,i)=>qs.push(question('Gap '+(i+1),v)));
   qs.push(question('Choose the best title','A day out',['A day out','A difficult examination','A new computer']));
  }
@@ -119,7 +119,7 @@ function build(part){
    ['Last '+t.day+', '+t.who+' (1) ____ to the '+t.place+'.','went',['go','went','going']],
    ['The weather (2) ____ '+t.weather+'.','was',['were','was','is']],
    ['There (3) ____ many people there.','were',['was','were','be']],
-   ['They saw (4) ____ '+t.animal+'.','a',['a','an','some']],
+   ['They saw (4) ____ '+t.animal+'.',/^[aeiou]/i.test(t.animal)?'an':'a',['a','an','some']],
    ['It was smaller (5) ____ a dog.','than',['then','than','that']],
    ['They (6) ____ some '+t.food+'.','ate',['eat','ate','eating']],
    ['Their food was (7) ____ a '+t.object+'.','in',['in','at','to']],
@@ -189,6 +189,13 @@ function startPart(){
  }
  setTimer();clearInterval(interval);interval=setInterval(tick,200);window.scrollTo({top:0,behavior:'instant'});
 }
+const reviewRules={"3":[["went to the","A destination is needed after went to the."],["travelled by","Use a means of transport after by."],["weather was","An adjective describing weather fits here."],["saw a","A singular animal noun fits the story."],["ate some","Choose food that can be eaten."],["whole story","The story describes a trip, not an exam or computer."]],"4":[["Last + day","A finished past action requires went, the past of go."],["The weather","Weather is singular; use was in the past."],["many people","People is plural; use were."],["animal noun","Use a before a consonant sound and an before a vowel sound."],["smaller","Use than after a comparative."],["past story","Ate is the past form of eat."],["food / container","Use in for something inside a container."],["two hours","For introduces a duration."],["tired / happy","But connects contrasting ideas."],["want","Use want + to + base verb."]],"6":[["I ... writing","Present continuous: I am + verb-ing."],["day of the week","Use on before a named day."],["lots of people","Use were with plural people in the past."],["reason for taking photos","Because introduces a reason."],["Would you like","Use would like + to + base verb."]]};
+function explain(part,q,i){
+ if(part===1)return [q.text,'Match the meaning of the definition to the word '+q.key+'.'];
+ if(part===2)return [q.text,'The reply must answer the question naturally: '+q.key];
+ if(part===5)return [q.key,'Find this exact detail in the original passage and check it against the question.'];
+ return (reviewRules[part]||[])[i]||['','Check the context.'];
+}
 function finish(auto){
  if(!current||current.finished)return;
  clearInterval(interval);
@@ -210,14 +217,19 @@ function finish(auto){
    r.details.push({q:q.text,answer:answers[i],correct:q.key,ok:ok});
   });
  }
- current.finished=true;results.push(r);
+ r.prompt=current.prompt;r.questions=current.qs;current.finished=true;results.push(r);
  startPart();
 }
 function showReport(){
  get('timerPanel').hidden=true;get('work').hidden=true;get('report').hidden=false;
  const rows=results.map(r=>'<tr><td>'+r.part+'</td><td>'+format(r.used)+' / '+format(r.limit)+'</td><td>'+r.attempted+' / '+r.total+'</td><td>'+(r.score===null?'Teacher review':r.score+' / '+r.total)+'</td></tr>').join('');
- const notes=results.map(r=>'<details><summary>Part '+r.part+' — review answers</summary>'+(r.book?'<p>'+safe(r.book)+'</p>':'')+(r.story?'<p>'+safe(r.story)+'</p><p>'+wordCount(r.story)+' words (teacher marking required)</p>':'')+r.details.map(d=>'<p class="'+(d.ok?'good':'bad')+'">'+(d.ok?'✓ ':'✗ ')+safe(d.q)+' — '+safe(d.answer||'Unanswered')+(d.ok?'':' | Correct: '+safe(d.correct))+'</p>').join('')+'</details>').join('');
- get('report').innerHTML='<h2>Performance report — '+safe(get('student').value||'Student')+'</h2><table><thead><tr><th>Part</th><th>Time used / limit</th><th>Attempted</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table>'+notes+'<div class="row" style="margin-top:18px"><button id="download">Download CSV</button><button id="again" class="secondary">New practice</button></div>';
+ const graded=results.flatMap(r=>r.details),correct=graded.filter(d=>d.ok).length,wrong=graded.filter(d=>!d.ok&&d.answer).length,blank=graded.filter(d=>!d.answer).length;
+ const notes=results.map(r=>'<details open><summary>Part '+r.part+' — review answers</summary>'+(r.book?'<p>'+safe(r.book)+'</p><p>Paper mode: use your book answer key; individual answers are not recorded.</p>':'')+(!r.book?'<div>'+r.prompt+'</div>':'')+(r.part===7&&!r.book?'<p>'+safe(r.story||'No story submitted')+'</p><p>'+wordCount(r.story)+' words — teacher marking required</p><p>Check: at least 20 words; all three pictures; clear beginning, middle and ending; consistent tense; spelling and punctuation.</p>':'')+r.details.map((d,i)=>{const e=explain(r.part,d,i);return '<div class="question review-item" data-ok="'+d.ok+'"><p><strong>'+ (i+1)+'. '+safe(d.q)+'</strong></p><p class="'+(d.ok?'good':'bad')+'">'+(d.ok?'✓ Correct':d.answer?'✗ Incorrect':'Unanswered')+' — Your answer: '+safe(d.answer||'—')+'</p><p>Correct answer: <strong>'+safe(d.correct)+'</strong></p><p>Clue: <mark>'+safe(e[0])+'</mark></p><p>'+safe(e[1])+'</p></div>'}).join('')+'</details>').join('');
+ get('report').innerHTML='<h2>Performance report — '+safe(get('student').value||'Student')+'</h2><table><thead><tr><th>Part</th><th>Time used / limit</th><th>Attempted</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table><p><strong>Interactive answers:</strong> '+correct+' correct · '+wrong+' incorrect · '+blank+' unanswered</p><p>Review incorrect answers for knowledge gaps; practise unanswered questions for pacing.</p><div class="row"><button id="allReview">All answers</button><button id="mistakeReview">Mistakes only</button><button id="retryReview">Retry mistakes (untimed)</button><button id="printReview">Print answer sheet</button></div>'+notes+'<div id="retryArea"></div><div class="row" style="margin-top:18px"><button id="download">Download CSV</button><button id="again" class="secondary">New practice</button></div>';
+ get('allReview').onclick=()=>document.querySelectorAll('.review-item').forEach(e=>e.hidden=false);
+ get('mistakeReview').onclick=()=>document.querySelectorAll('.review-item').forEach(e=>e.hidden=e.dataset.ok==='true');
+ get('printReview').onclick=()=>{document.querySelectorAll('#report details').forEach(e=>e.open=true);window.print()};
+ get('retryReview').onclick=()=>{const a=get('retryArea');a.replaceChildren();results.forEach(r=>{const missed=r.details.map((d,i)=>({d,i})).filter(x=>!x.d.ok);if(!missed.length)return;const section=document.createElement('div');section.innerHTML='<h3>Retry Part '+r.part+'</h3>'+r.prompt;missed.forEach(({d,i})=>{const q=r.questions[i],p=document.createElement('div');p.className='question';p.innerHTML='<p>'+safe(q.text)+'</p>';const input=document.createElement(q.choices?'select':'input');if(q.choices){input.add(new Option('Choose…',''));q.choices.forEach(v=>input.add(new Option(v,v)))}const b=document.createElement('button');b.textContent='Check';const feedback=document.createElement('p');b.onclick=()=>{feedback.textContent=input.value.trim().toLowerCase()===q.key.toLowerCase()?'Correct!':'Try again. Clue: '+explain(r.part,q,i)[0]};p.append(input,b,feedback);section.append(p)});a.append(section)});if(!a.children.length)a.textContent='No mistakes to retry.';a.scrollIntoView({block:'start'})};
  get('download').onclick=download;
  get('again').onclick=()=>{get('report').hidden=true;get('setup').hidden=false;window.scrollTo(0,0)};
  get('report').scrollIntoView({block:'start'});
