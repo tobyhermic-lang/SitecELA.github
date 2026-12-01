@@ -142,8 +142,13 @@ function build(part){
  items.forEach(v=>qs.push(question(v[0],v[1])));
  }
  if(part===6){
-  prompt='<div class="prompt">Dear '+safe(t.friend)+',<br>I hope you are having a good week. I (1) ____ writing to tell you about my trip. I went to the '+safe(t.place)+' (2) ____ '+safe(t.day)+'. There (3) ____ lots of people there. I took some photos (4) ____ I wanted to show you. We had a lovely afternoon and I think you would enjoy it too. Would you like (5) ____ come with me next time?<br>'+safe(t.who)+'</div>';
-  ['am','on','were','because','to'].forEach((v,i)=>qs.push(question('Gap '+(i+1),v)));
+ const sets=[["A weekend invitation","Hi Sam,<br><br>Thanks (1) ____ your message. I'm really looking forward to seeing you this Saturday. Mum says we can invite a few friends over in the afternoon. We could play games in the garden or watch a film if it rains.<br><br>Could you find (2) ____ what time your brother finishes football? Dad can pick you both (3) ____ outside the sports centre. Don't worry about bringing any food because we've already made some sandwiches.<br><br>By the (4) ____, have you still got my blue cap? I think I left it at your house last week. Please bring it if you can.<br><br>Let me (5) ____ whether you can come.<br>See you soon,<br>Jack",["for","out","up","way","know"]],["A message from holiday","Hi Lily,<br><br>We're having a great time here by the sea. Yesterday we got (1) ____ early because we wanted to watch the sun rise. After breakfast, we went for a walk along the beach and found some beautiful shells.<br><br>In the afternoon, Dad asked me to look (2) ____ my little sister while he bought some drinks. She wanted to build a sandcastle, so I helped her. We had (3) ____ much fun that we forgot the time.<br><br>I'm going to send you some photos when I get home. Would you (4) ____ to come with us next summer? I'm sure you'd enjoy it.<br><br>Write (5) ____ soon!<br>Emma",["up","after","so","like","back"]],["The school project","Hi Ben,<br><br>How are things? I'm writing about our science project. I've been looking (1) ____ information about animals that live in the rainforest. I found a useful book at the library yesterday, and I'll bring it to school tomorrow.<br><br>We need to finish our poster by Friday. Why (2) ____ we meet after school on Wednesday? We can work at my house. My sister has some coloured paper which she says we can use.<br><br>I've run (3) ____ of glue, though. Could you bring some? We should also write (4) ____ the names of the animals before we forget them.<br><br>Thanks for helping. See you (5) ____ school tomorrow.<br>Oliver",["for","don't","out","down",["at","in"]]],["A thank-you note","Dear Grandma,<br><br>Thank you so much (1) ____ the lovely birthday present. I've already tried on the jacket, and it fits perfectly. I wore it when we went to the park yesterday. My friends thought it looked really nice.<br><br>We had a small party at home on Sunday. Mum made a cake, and Dad helped me put (2) ____ some decorations on the walls. My cousins came round, and we played games until dinner.<br><br>I hope you're feeling better now. Mum told me you had a cold last week. Make (3) ____ you get plenty of rest. We're hoping to come and see you (4) ____ the weekend.<br><br>Take (5) ____ of yourself!<br>Sophie",["for","up","sure",["at","over","during"],"care"]],["A trip to the sports centre","Hi Alex,<br><br>Guess (1) ____! There's a new climbing wall at the sports centre. I went there with my cousin yesterday, and we really enjoyed ourselves. The instructor showed us how to put (2) ____ our helmets before we started.<br><br>I was a little frightened at first, but my cousin told me not to give (3) ____. After a few tries, I managed to reach the top. It was an amazing feeling.<br><br>We're thinking of going again next Saturday. How (4) ____ coming with us? You don't need to bring any special equipment because you can borrow everything there.<br><br>Please let me know as soon (5) ____ possible so we can book our places.<br>Harry",["what","on","up","about","as"]]];
+ let last=-1;try{last=Number(sessionStorage.getItem('flyersPart6Last')??-1)}catch(e){}
+ const index=shuffled(sets.map((_,i)=>i).filter(i=>i!==last))[0];
+ try{sessionStorage.setItem('flyersPart6Last',String(index))}catch(e){}
+ const [title,passage,keys]=sets[index];
+ prompt='Read the message. Write one word in each gap.<div class="prompt"><strong>'+safe(title)+'</strong><br><br>'+passage+'</div>';
+ keys.forEach((v,i)=>{const accepted=Array.isArray(v)?v:[v];const q=question('Gap '+(i+1),accepted[0]);q.accepted=accepted;qs.push(q)});
  }
  if(part===7){
   story=true;
@@ -205,6 +210,7 @@ function explain(part,q,i){
  if(part===2)return [q.text,'The reply must answer the question naturally: '+q.key];
  if(part===3)return [q.clue||q.correct||q.key||'Story context','Read the surrounding sentences and choose the word that fits both meaning and grammar.'];
  if(part===4)return [q.correct||q.key||'Grammar context','Check the words before and after the gap to identify the correct grammatical form.'];
+ if(part===6)return [q.correct||q.key||'Phrase context','Read the whole phrase and check which single word completes the expression naturally.'];
  if(part===5)return [q.correct||q.key,'Find this exact detail in the original passage and check it against the question.'];
  return (reviewRules[part]||[])[i]||['','Check the context.'];
 }
@@ -224,9 +230,9 @@ function finish(auto){
   const answers=getAnswers();
   r.attempted=answers.filter(Boolean).length;r.score=0;
   current.qs.forEach((q,i)=>{
-   let ok=answers[i].toLowerCase()===q.key.toLowerCase();
+   let ok=(q.accepted||[q.key]).some(k=>answers[i].toLowerCase().replace(/’/g,"'")===k.toLowerCase());
    if(ok)r.score++;
-   r.details.push({q:q.text,answer:answers[i],correct:q.key,ok:ok});
+   r.details.push({q:q.text,answer:answers[i],correct:(q.accepted||[q.key]).join(' / '),ok:ok});
   });
  }
  r.prompt=current.prompt;r.questions=current.qs;current.finished=true;results.push(r);
