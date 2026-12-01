@@ -151,9 +151,11 @@ function build(part){
  keys.forEach((v,i)=>{const accepted=Array.isArray(v)?v:[v];const q=question('Gap '+(i+1),accepted[0]);q.accepted=accepted;qs.push(q)});
  }
  if(part===7){
-  story=true;
-  prompt='Write a story of at least 20 words based on the three picture prompts. Teacher marking is required.';
-  prompt+='<div class="pictureRow">'+t.icons.map((e,i)=>'<div class="pic">'+e+'<small>Picture '+(i+1)+'</small></div>').join('')+'</div>';
+ story=true;
+ let last=-1;try{last=Number(sessionStorage.getItem('flyersPart7Last')??-1)}catch(e){}
+ const id=shuffled(Array.from({length:11},(_,i)=>i+1).filter(i=>i!==last))[0];
+ try{sessionStorage.setItem('flyersPart7Last',String(id))}catch(e){}
+ prompt='Look at the three pictures. Write about this story. Write 20 or more words.<div class="prompt"><img style="width:100%;height:auto;display:block" src="part7_story_'+id+'.jpg" alt="Three sequential story pictures" onerror="this.insertAdjacentHTML(\'afterend\',\'<p>Story image unavailable. Please ask your teacher to upload the image files.</p>\');this.hidden=true"></div>';
  }
  return {part:part,prompt:prompt,qs:qs,story:story};
 }
