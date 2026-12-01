@@ -30,6 +30,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .good{color:#15803d}.bad{color:#b91c1c}
 @media(max-width:650px){main{padding:14px}.card{padding:16px}.grid{grid-template-columns:1fr}.pictureRow{grid-template-columns:1fr 1fr 1fr}.pic{font-size:35px}header{padding:14px 18px}table{font-size:13px}}
 .dialogue-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.dialogue-bank{position:sticky;top:12px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;overflow-wrap:anywhere}.dialogue-layout select{width:auto;min-width:90px;max-width:100%}.dialogue-bank p{margin:0 0 14px;line-height:1.5}@media(max-width:520px){.dialogue-layout{gap:8px}.dialogue-bank{padding:8px}.dialogue-layout{font-size:14px}.dialogue-layout .question{padding:8px}}
+.word-bank{border:2px solid #94a3b8;border-radius:10px;padding:14px;margin:14px 0;background:#fff}.word-bank-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px;text-align:center}.word-bank-grid span{padding:8px 2px;background:#f1f5f9;border-radius:5px;overflow-wrap:anywhere}@media(max-width:600px){.word-bank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -112,7 +113,8 @@ function build(part){
   d.q.forEach((v,i)=>qs.push(question(v,d.a[i],choices)));
  }
  if(part===3){
-  prompt='Complete the short story using the word bank: '+safe(shuffled([t.place,t.vehicle,t.weather,t.animal,t.food,'mountain','pencils','airport']).join(', '))+'.';
+  const words=shuffled([t.place,t.vehicle,t.weather,t.animal,t.food,'mountain','pencils','airport','cold','looked']);
+  prompt='Read the story. Choose five words from the box to complete the gaps. There are five extra words.'+'<div class="word-bank"><strong>Word bank</strong><div class="word-bank-grid">'+words.map(w=>'<span>'+safe(w)+'</span>').join('')+'</div></div>';
   prompt+='<div class="prompt">'+safe(t.who)+' went to the (1) ____ with '+safe(t.friend)+'. They were excited about their trip. They travelled by (2) ____. When they arrived, the weather was (3) ____. They saw ' + (/^[aeiou]/i.test(t.animal)?'an':'a') + ' (4) ____ and later sat down together to eat some (5) ____. They took photos before leaving.</div>';
   [t.place,t.vehicle,t.weather,t.animal,t.food].forEach((v,i)=>qs.push(question('Gap '+(i+1),v)));
   qs.push(question('Choose the best title','A day out',['A day out','A difficult examination','A new computer']));
