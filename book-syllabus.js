@@ -1171,3 +1171,241 @@ const GS4_EXAM_PROFILE = {
     "Past lexical verbs and present perfect occur in reading; do not automatically require production."
   ]
 };
+
+/* GS5 exam-derived metadata; existing book-map syllabus remains authoritative. */
+const GS5_EXAM_PROFILE = {
+  "source": "User supplied GS5 semester 1 tests 2–6",
+  "primaryTests": [
+    4,
+    5,
+    6
+  ],
+  "supplementaryTests": [
+    2,
+    3
+  ],
+  "total": 10,
+  "sections": [
+    {
+      "type": "listen-number",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "listen-tick-cross",
+      "count": 3,
+      "marks": 0.75
+    },
+    {
+      "type": "listen-complete",
+      "count": 3,
+      "marks": 0.75
+    },
+    {
+      "type": "picture-match-or-true-false",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "passage-short-answer-or-cloze-or-mcq",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "picture-sentence-completion",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "word-order",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "personal-speaking",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "guided-speaking",
+      "count": 6,
+      "marks": 1.5
+    }
+  ],
+  "unitFocus": [
+    [
+      "personal details",
+      "preferences"
+    ],
+    [
+      "home",
+      "address",
+      "do/does"
+    ],
+    [
+      "nationalities",
+      "personality"
+    ],
+    [
+      "like + gerund",
+      "frequency"
+    ],
+    [
+      "would like to be",
+      "why/because"
+    ],
+    [
+      "directions",
+      "ordinal floors"
+    ],
+    [
+      "school activities",
+      "third-person likes"
+    ],
+    [
+      "position",
+      "whose",
+      "possessives"
+    ],
+    [
+      "was/were",
+      "past activities"
+    ],
+    [
+      "did + base verb",
+      "past lexical verbs"
+    ]
+  ],
+  "examVocabulary": [
+    [
+      "city",
+      "countryside",
+      "class",
+      "dolphin"
+    ],
+    [],
+    [
+      "Malaysian",
+      "Australian",
+      "American",
+      "Japanese",
+      "Vietnamese",
+      "friendly",
+      "clever",
+      "helpful"
+    ],
+    [
+      "play the violin",
+      "go for a walk",
+      "water the flowers",
+      "surf the Internet",
+      "play tennis"
+    ],
+    [
+      "firefighter",
+      "gardener",
+      "writer",
+      "reporter",
+      "doctor",
+      "teacher"
+    ],
+    [
+      "gym",
+      "library",
+      "art room",
+      "first floor",
+      "second floor",
+      "turn right",
+      "go past"
+    ],
+    [
+      "do projects",
+      "solve maths problems",
+      "read books",
+      "play games",
+      "group work",
+      "useful",
+      "interesting"
+    ],
+    [
+      "glue stick",
+      "crayon box",
+      "map",
+      "clock",
+      "above",
+      "under",
+      "beside",
+      "wall",
+      "board"
+    ],
+    [
+      "aquarium",
+      "campsite",
+      "funfair",
+      "theatre",
+      "listen to music",
+      "play chess",
+      "watch fish"
+    ],
+    [
+      "Suoi Tien Theme Park",
+      "Hoan Kiem Lake",
+      "Ba Na Hills",
+      "Bai Dinh Pagoda",
+      "walk around the lake",
+      "watch a show",
+      "visit",
+      "play games"
+    ]
+  ],
+  "cumulativePatterns": [
+    {
+      "minUnit": 3,
+      "pattern": "personal profile + home + nationality + personality"
+    },
+    {
+      "minUnit": 5,
+      "pattern": "hobbies + frequency + career + reason"
+    },
+    {
+      "minUnit": 8,
+      "pattern": "school directions + activities + classroom positions and ownership"
+    },
+    {
+      "minUnit": 10,
+      "pattern": "contrast present routines and past trips; place + activity + time + reason"
+    }
+  ],
+  "supplementaryGrammar": [
+    "present continuous",
+    "will",
+    "be going to",
+    "how often",
+    "may I",
+    "regular and irregular verb classification",
+    "error correction",
+    "verb inflection"
+  ],
+  "supplementaryVocabulary": [
+    "sea",
+    "cave",
+    "sandcastle",
+    "mountain",
+    "zoo",
+    "peacock",
+    "feathers",
+    "circus",
+    "comic books",
+    "bookshop"
+  ],
+  "qualityNotes": [
+    "Use tests 4–6 as core; tests 2–3 as optional extension, not automatic unit targets.",
+    "Test 4 printed speaking marks total 2 rather than 2.5; default to tests 5–6.",
+    "Test 2 grammar answer 5 should be How (B), not C.",
+    "Test 3 Nam listens, not listen; future cloze allows competing grammatical choices.",
+    "Tests 5–6 reorder question Were you at the funfair yesterday? conflicts with declarative key.",
+    "Test 4 I were must be I was; why questions require reasons.",
+    "No complete listening transcripts supplied; create original scripts and aligned keys.",
+    "Use original visuals and passages; accept valid alternative answers."
+  ]
+};
