@@ -935,3 +935,102 @@ const BOOK_SYLLABUS = {
   }
 };
 function getBookScope(grade, unit){const book=BOOK_SYLLABUS.books[grade];if(!book||!Number.isInteger(unit)||unit<1||unit>book.units.length)throw new Error('Invalid grade or unit');const units=book.units.slice(0,unit);return {current:units[unit-1],prior:units.slice(0,-1),vocabulary:[...new Set([...(book.starter?.vocabulary||[]),...units.filter(u=>u.vocabularyGranularity==='listed words').flatMap(u=>u.vocabulary)])],structures:[...new Set(units.flatMap(u=>u.structures))],vocabularyTopics:units.filter(u=>u.vocabularyGranularity==='topic-only').flatMap(u=>u.vocabulary)};}
+
+/* Exam-derived metadata; original exercises to be generated separately. */
+const GS3_EXAM_PROFILE = {
+  "source": "Four user-provided GS3 semester 1 revision papers, 2025–2026, sets 1–4",
+  "marks": {
+    "listening": 3,
+    "reading": 3,
+    "writing": 2,
+    "speaking": 2
+  },
+  "formats": {
+    "listening": [
+      "picture-choice",
+      "picture-order",
+      "dictation-gap"
+    ],
+    "reading": [
+      "picture-word-match",
+      "picture-sentence-choice",
+      "picture-true-false",
+      "word-bank-gap"
+    ],
+    "writing": [
+      "letter-order",
+      "picture-spelling",
+      "sentence-gap",
+      "word-order"
+    ],
+    "speaking": [
+      "personal-interview",
+      "picture-question"
+    ]
+  },
+  "unitFocus": [
+    [
+      "greetings"
+    ],
+    [
+      "name",
+      "age"
+    ],
+    [
+      "this",
+      "that",
+      "is",
+      "isn't"
+    ],
+    [
+      "body parts",
+      "imperatives",
+      "a/an"
+    ],
+    [
+      "like + ing"
+    ],
+    [
+      "school identification",
+      "Let's go to"
+    ],
+    [
+      "permission",
+      "imperatives"
+    ],
+    [
+      "have",
+      "Do you have",
+      "a/an"
+    ],
+    [
+      "singular and plural colours"
+    ],
+    [
+      "break-time activities"
+    ]
+  ],
+  "cumulativePatterns": [
+    {
+      "minUnit": 6,
+      "pattern": "hobby and suitable school room"
+    },
+    {
+      "minUnit": 8,
+      "pattern": "classroom instruction and school object"
+    },
+    {
+      "minUnit": 9,
+      "pattern": "school object and colour"
+    },
+    {
+      "minUnit": 10,
+      "pattern": "self introduction and break-time activity"
+    }
+  ],
+  "qualityNotes": [
+    "Sets 1 and 2 have inconsistent printed reading marks; use 3/3/2/2 as proposed standard.",
+    "Some answer keys contain spelling or picture-answer inconsistencies; do not import verbatim.",
+    "Picture tasks require original or licensed visual assets; listening scripts are not supplied."
+  ]
+};
