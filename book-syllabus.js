@@ -1409,3 +1409,284 @@ const GS5_EXAM_PROFILE = {
     "Use original visuals and passages; accept valid alternative answers."
   ]
 };
+
+/* GS6 exam-derived metadata; existing book-map syllabus remains authoritative. */
+const GS6_EXAM_PROFILE = {
+  "source": "User supplied GS6 semester 1 tests 5–9 (2025–2026)",
+  "total": 10,
+  "sections": [
+    {
+      "type": "listen-true-false",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "listen-mcq",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "pronunciation",
+      "count": 2,
+      "marks": 0.5
+    },
+    {
+      "type": "language-mcq",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "verb-form",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "reading-cloze",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "reading-true-false",
+      "count": 2,
+      "marks": 0.5
+    },
+    {
+      "type": "reading-short-answer",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "sentence-transformation",
+      "count": 5,
+      "marks": 1.25
+    },
+    {
+      "type": "paragraph",
+      "count": 1,
+      "marks": 1
+    }
+  ],
+  "listeningVariants": [
+    {
+      "trueFalse": 4,
+      "mcq": 5
+    },
+    {
+      "trueFalse": 5,
+      "mcq": 4
+    }
+  ],
+  "listeningPlays": 2,
+  "speakingIncluded": false,
+  "unitFocus": [
+    [
+      "present simple",
+      "frequency",
+      "school routines"
+    ],
+    [
+      "possessive nouns",
+      "place prepositions",
+      "there is/are"
+    ],
+    [
+      "present continuous",
+      "appearance",
+      "personality"
+    ],
+    [
+      "comparatives",
+      "directions"
+    ],
+    [
+      "countable and uncountable nouns",
+      "must/mustn't"
+    ],
+    [
+      "should/shouldn't",
+      "some/any"
+    ]
+  ],
+  "examVocabulary": [
+    [
+      "classroom",
+      "projector",
+      "subject",
+      "science",
+      "history",
+      "homework",
+      "club",
+      "secondary school",
+      "uniform",
+      "maths"
+    ],
+    [
+      "bedroom",
+      "living room",
+      "kitchen",
+      "sofa",
+      "wardrobe",
+      "cupboard",
+      "lamp",
+      "pillow",
+      "furniture",
+      "fridge",
+      "chopsticks"
+    ],
+    [
+      "creative",
+      "clever",
+      "friendly",
+      "helpful",
+      "hard-working",
+      "kind",
+      "careful",
+      "shy",
+      "talkative",
+      "oval face"
+    ],
+    [
+      "art gallery",
+      "bookstore",
+      "railway station",
+      "square",
+      "cathedral",
+      "market",
+      "suburb",
+      "narrow",
+      "peaceful",
+      "modern",
+      "convenient",
+      "turning"
+    ],
+    [
+      "sleeping bag",
+      "island",
+      "cave",
+      "waterfall",
+      "mountain",
+      "desert",
+      "lake",
+      "seafood",
+      "national park",
+      "tourist attraction",
+      "fishing village",
+      "airport"
+    ],
+    [
+      "lucky money",
+      "red envelope",
+      "peach blossom",
+      "apricot blossom",
+      "sticky rice",
+      "pagoda",
+      "family gathering",
+      "special food",
+      "festival"
+    ]
+  ],
+  "vocabularyStatus": "Exam-derived sample words, not complete textbook word lists",
+  "pronunciation": [
+    {
+      "target": "vowel contrasts",
+      "examples": [
+        [
+          "bread",
+          "teach",
+          "cheap",
+          "beach"
+        ],
+        [
+          "fun",
+          "luck",
+          "cupboard",
+          "busy"
+        ],
+        [
+          "music",
+          "summer",
+          "umbrella",
+          "uncle"
+        ]
+      ]
+    },
+    {
+      "target": "final -s/-es",
+      "sounds": [
+        "/s/",
+        "/z/",
+        "/ɪz/"
+      ]
+    }
+  ],
+  "additionalGrammar": [
+    "there is/are",
+    "articles",
+    "much/many",
+    "like/enjoy + gerund",
+    "because",
+    "suggestions",
+    "transport by + noun",
+    "subject-verb agreement"
+  ],
+  "transformations": [
+    [
+      "there is/are",
+      "has/have"
+    ],
+    [
+      "comparative",
+      "inverse comparative"
+    ],
+    [
+      "behind",
+      "in front of"
+    ],
+    [
+      "on",
+      "under"
+    ],
+    [
+      "Let's + verb",
+      "How/What about + gerund"
+    ],
+    [
+      "possessive + body part + be + adjective",
+      "have/has + adjective + body part"
+    ]
+  ],
+  "paragraph": {
+    "minWords": 40,
+    "maxWords": 60,
+    "topics": [
+      "best friend",
+      "school"
+    ],
+    "rubric": {
+      "format": 0.1,
+      "content": 0.4,
+      "language": 0.3,
+      "presentation": 0.2
+    },
+    "review": "teacher review required; automated checks advisory"
+  },
+  "readingTopics": [
+    "school",
+    "family",
+    "friends",
+    "neighbourhood",
+    "natural wonders",
+    "Tet"
+  ],
+  "qualityNotes": [
+    "Test 7 listening second task printed 1.0 but five items and rubric imply 1.25.",
+    "Test 9 language MCQ 1 key says for; correct teacher's (C).",
+    "Test 9 verb form 4 key says Does/have; correct take.",
+    "Test 9 reading comprehension 2 key says No; passage supports Yes.",
+    "Test 5 listening instruction mentions a friend but questions concern Phu Quoc.",
+    "Test 8 Tuan Chau sentence omits the before biggest.",
+    "Some listening scripts are supplied, others absent; create original aligned scripts.",
+    "Avoid ambiguous distractors and exact-string-only marking; accept equivalent answers.",
+    "Use source-era geographic labels only in source analysis; verify current geography for new factual passages."
+  ]
+};
