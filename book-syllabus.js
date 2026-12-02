@@ -1,0 +1,937 @@
+/* Semester 1 syllabus data. Grade 6 vocabulary entries are topic labels, not a word bank. */
+const BOOK_SYLLABUS = {
+  "version": 1,
+  "semester": 1,
+  "source": "User-provided Global Success book maps, volume 1",
+  "books": {
+    "3": {
+      "grade": 3,
+      "units": [
+        {
+          "unit": 1,
+          "title": "Hello",
+          "vocabulary": [
+            "bye",
+            "fine",
+            "goodbye",
+            "hello",
+            "hi",
+            "how",
+            "I",
+            "thank you",
+            "you"
+          ],
+          "structures": [
+            "Hello / Hi. I'm ...",
+            "How are you?",
+            "Fine, thank you.",
+            "Goodbye / Bye."
+          ],
+          "phonics": [
+            "hello",
+            "bye"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 2,
+          "title": "Our names",
+          "vocabulary": [
+            "how",
+            "my",
+            "name",
+            "old",
+            "what",
+            "your"
+          ],
+          "structures": [
+            "What's your name?",
+            "My name's ...",
+            "How old are you?",
+            "I'm ... years old."
+          ],
+          "phonics": [
+            "Mary",
+            "Nam"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 3,
+          "title": "Our friends",
+          "vocabulary": [
+            "friend",
+            "it",
+            "Mr",
+            "Ms",
+            "no",
+            "teacher",
+            "that",
+            "this",
+            "yes"
+          ],
+          "structures": [
+            "This is ... / That's ...",
+            "Is this / that ...?",
+            "Yes, it is. / No, it isn't."
+          ],
+          "phonics": [
+            "that",
+            "thank"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 4,
+          "title": "Our bodies",
+          "vocabulary": [
+            "ear",
+            "eye",
+            "face",
+            "hair",
+            "hand",
+            "mouth",
+            "nose",
+            "open",
+            "touch"
+          ],
+          "structures": [
+            "What's this?",
+            "It's ...",
+            "Touch / Open your ..."
+          ],
+          "phonics": [
+            "hair",
+            "ears"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 5,
+          "title": "My hobbies",
+          "vocabulary": [
+            "cooking",
+            "dancing",
+            "drawing",
+            "painting",
+            "running",
+            "singing",
+            "swimming",
+            "walking"
+          ],
+          "structures": [
+            "What's your hobby?",
+            "It's ...",
+            "I like ..."
+          ],
+          "phonics": [
+            "painting",
+            "running"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 6,
+          "title": "Our school",
+          "vocabulary": [
+            "art room",
+            "classroom",
+            "computer room",
+            "gym",
+            "library",
+            "music room",
+            "playground",
+            "school"
+          ],
+          "structures": [
+            "Is this our ...?",
+            "Yes, it is. / No, it isn't.",
+            "Let's go to the ...",
+            "OK, let's go."
+          ],
+          "phonics": [
+            "playground",
+            "classroom"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 7,
+          "title": "Classroom instructions",
+          "vocabulary": [
+            "close",
+            "come in",
+            "go out",
+            "sit down",
+            "speak",
+            "stand up"
+          ],
+          "structures": [
+            "..., please!",
+            "May I ...?",
+            "Yes, you can. / No, you can't."
+          ],
+          "phonics": [
+            "speak",
+            "stand"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 8,
+          "title": "My school things",
+          "vocabulary": [
+            "book",
+            "eraser",
+            "notebook",
+            "pen",
+            "pencil",
+            "pencil case",
+            "ruler",
+            "school bag"
+          ],
+          "structures": [
+            "I have ...",
+            "Do you have ...?",
+            "Yes, I do. / No, I don't."
+          ],
+          "phonics": [
+            "book",
+            "eraser"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 9,
+          "title": "Colours",
+          "vocabulary": [
+            "black",
+            "blue",
+            "brown",
+            "colour",
+            "green",
+            "orange",
+            "red",
+            "white",
+            "yellow"
+          ],
+          "structures": [
+            "What colour is it?",
+            "It's ...",
+            "What colour are they?",
+            "They're ..."
+          ],
+          "phonics": [
+            "blue",
+            "brown"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 10,
+          "title": "Break time activities",
+          "vocabulary": [
+            "break time",
+            "chat",
+            "play badminton",
+            "play basketball",
+            "play chess",
+            "play football",
+            "play table tennis",
+            "play volleyball",
+            "word puzzles"
+          ],
+          "structures": [
+            "I ... at break time.",
+            "What do you do at break time?",
+            "I ..."
+          ],
+          "phonics": [
+            "football",
+            "volleyball"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        }
+      ],
+      "starter": {
+        "vocabulary": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten"
+        ],
+        "topics": [
+          "alphabet"
+        ]
+      }
+    },
+    "4": {
+      "grade": 4,
+      "units": [
+        {
+          "unit": 1,
+          "title": "My friends",
+          "vocabulary": [
+            "America",
+            "Australia",
+            "Britain",
+            "Japan",
+            "Malaysia",
+            "Singapore",
+            "Thailand",
+            "Viet Nam"
+          ],
+          "structures": [
+            "Where are you from?",
+            "I'm from ...",
+            "Where's he / she from?",
+            "He's / She's from ..."
+          ],
+          "phonics": [
+            "America",
+            "Australia"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 2,
+          "title": "Time and daily routines",
+          "vocabulary": [
+            "at",
+            "fifteen",
+            "forty-five",
+            "o'clock",
+            "thirty",
+            "get up",
+            "go to bed",
+            "go to school",
+            "have breakfast"
+          ],
+          "structures": [
+            "What time is it?",
+            "It's ...",
+            "What time do you ...?",
+            "I ... at ..."
+          ],
+          "phonics": [
+            "get",
+            "bed"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 3,
+          "title": "My week",
+          "vocabulary": [
+            "Friday",
+            "Monday",
+            "Saturday",
+            "Sunday",
+            "Thursday",
+            "Tuesday",
+            "Wednesday",
+            "do housework",
+            "listen to music",
+            "study at school"
+          ],
+          "structures": [
+            "What day is it today?",
+            "It's ...",
+            "What do you do on ...?",
+            "I ..."
+          ],
+          "phonics": [
+            "music",
+            "Sunday"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 4,
+          "title": "My birthday party",
+          "vocabulary": [
+            "April",
+            "February",
+            "January",
+            "March",
+            "May",
+            "birthday",
+            "chips",
+            "grapes",
+            "jam",
+            "juice",
+            "lemonade",
+            "party",
+            "water"
+          ],
+          "structures": [
+            "When's your birthday?",
+            "It's in ...",
+            "What do you want to eat / drink?",
+            "I want ..."
+          ],
+          "phonics": [
+            "jam",
+            "water"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 5,
+          "title": "Things we can do",
+          "vocabulary": [
+            "can",
+            "cook",
+            "draw",
+            "play the guitar",
+            "play the piano",
+            "ride a bike",
+            "ride a horse",
+            "roller skate",
+            "swim"
+          ],
+          "structures": [
+            "Can you ...?",
+            "Yes, I can. / No, I can't.",
+            "Can he / she ...?",
+            "Yes, he / she can. / No, he / she can't."
+          ],
+          "phonics": [
+            "yes",
+            "no"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 6,
+          "title": "Our school facilities",
+          "vocabulary": [
+            "city",
+            "mountains",
+            "town",
+            "village",
+            "building",
+            "computer room",
+            "garden",
+            "playground"
+          ],
+          "structures": [
+            "Where's your school?",
+            "It's in the ...",
+            "How many ... are there at your school?",
+            "There is / are ..."
+          ],
+          "phonics": [
+            "mountains",
+            "villages"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 7,
+          "title": "Our timetables",
+          "vocabulary": [
+            "art",
+            "English",
+            "history and geography",
+            "maths",
+            "music",
+            "science",
+            "Vietnamese"
+          ],
+          "structures": [
+            "What subjects do you have today?",
+            "I have ...",
+            "When do you have ...?",
+            "I have it on ..."
+          ],
+          "phonics": [
+            "Vietnamese",
+            "science"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 8,
+          "title": "My favourite subjects",
+          "vocabulary": [
+            "IT",
+            "PE",
+            "English teacher",
+            "painter",
+            "maths teacher",
+            "because",
+            "why"
+          ],
+          "structures": [
+            "What's your favourite subject?",
+            "It's ...",
+            "Why do you like ...?",
+            "Because I want to be ..."
+          ],
+          "phonics": [
+            "like",
+            "write"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 9,
+          "title": "Our sports day",
+          "vocabulary": [
+            "December",
+            "June",
+            "July",
+            "November",
+            "October",
+            "September",
+            "sports day"
+          ],
+          "structures": [
+            "Is your sports day in ...?",
+            "Yes, it is. / No, it isn't.",
+            "When's your sports day?",
+            "It's in ..."
+          ],
+          "phonics": [
+            "February",
+            "July"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        },
+        {
+          "unit": 10,
+          "title": "Our summer holidays",
+          "vocabulary": [
+            "beach",
+            "campsite",
+            "countryside",
+            "Bangkok",
+            "London",
+            "Sydney",
+            "Tokyo",
+            "last",
+            "yesterday",
+            "at",
+            "on",
+            "in"
+          ],
+          "structures": [
+            "Were you ... last weekend?",
+            "Yes, I was. / No, I wasn't.",
+            "Where were you last summer?",
+            "I was in ..."
+          ],
+          "phonics": [
+            "were",
+            "where"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "book-map transcription"
+        }
+      ]
+    },
+    "5": {
+      "grade": 5,
+      "units": [
+        {
+          "unit": 1,
+          "title": "All about me!",
+          "vocabulary": [
+            "city",
+            "class",
+            "countryside",
+            "dolphin",
+            "pink",
+            "sandwich",
+            "table tennis"
+          ],
+          "structures": [
+            "Can you tell me about yourself?",
+            "I'm in ...",
+            "I live in ...",
+            "What's your favourite ...?",
+            "It's ..."
+          ],
+          "phonics": [
+            "dolphin",
+            "tennis"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 2,
+          "title": "Our homes",
+          "vocabulary": [
+            "building",
+            "flat",
+            "house",
+            "tower"
+          ],
+          "structures": [
+            "Do you live in this / that ...?",
+            "Yes, I do. / No, I don't.",
+            "What's your address?",
+            "It's ..."
+          ],
+          "phonics": [
+            "fifteen",
+            "sixteen"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 3,
+          "title": "My foreign friends",
+          "vocabulary": [
+            "American",
+            "Australian",
+            "Japanese",
+            "Malaysian",
+            "active",
+            "clever",
+            "friendly",
+            "helpful"
+          ],
+          "structures": [
+            "What nationality is he / she?",
+            "He's / She's ...",
+            "What's he / she like?",
+            "He's / She's ..."
+          ],
+          "phonics": [
+            "active",
+            "friendly"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 4,
+          "title": "Our free-time activities",
+          "vocabulary": [
+            "go for a walk",
+            "play the violin",
+            "surf the Internet",
+            "water the flowers",
+            "always",
+            "often",
+            "sometimes",
+            "usually"
+          ],
+          "structures": [
+            "What do you like doing in your free time?",
+            "I like ...",
+            "What do you do at the weekend?",
+            "I ..."
+          ],
+          "phonics": [
+            "always",
+            "sometimes"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 5,
+          "title": "My future job",
+          "vocabulary": [
+            "firefighter",
+            "gardener",
+            "reporter",
+            "writer",
+            "grow flowers",
+            "report the news",
+            "teach children",
+            "write stories"
+          ],
+          "structures": [
+            "What would you like to be in the future?",
+            "I'd like to be ...",
+            "Why would you like to be ...?",
+            "Because I'd like to ..."
+          ],
+          "phonics": [
+            "teacher",
+            "dentist"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 6,
+          "title": "Our school rooms",
+          "vocabulary": [
+            "first floor",
+            "ground floor",
+            "second floor",
+            "third floor",
+            "go along",
+            "go downstairs",
+            "go past",
+            "go upstairs"
+          ],
+          "structures": [
+            "Where's the ...?",
+            "It's on the ...",
+            "Could you tell me the way to the computer room, please?",
+            "..."
+          ],
+          "phonics": [
+            "upstairs",
+            "downstairs"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 7,
+          "title": "Our favourite school activities",
+          "vocabulary": [
+            "do projects",
+            "play games",
+            "read books",
+            "solve maths problems",
+            "fun",
+            "good for group work",
+            "interesting",
+            "useful"
+          ],
+          "structures": [
+            "What school activity does he / she like?",
+            "He / She likes ...",
+            "Why does he / she like ...?",
+            "Because he / she thinks ..."
+          ],
+          "phonics": [
+            "solving",
+            "reading"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 8,
+          "title": "In our classroom",
+          "vocabulary": [
+            "above",
+            "beside",
+            "in front of",
+            "under",
+            "crayons",
+            "glue stick",
+            "pencil sharpener",
+            "set square"
+          ],
+          "structures": [
+            "Where are the ...?",
+            "They're ...",
+            "Whose ... is this?",
+            "It's ..."
+          ],
+          "phonics": [
+            "above",
+            "beside"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 9,
+          "title": "Our outdoor activities",
+          "vocabulary": [
+            "aquarium",
+            "campsite",
+            "funfair",
+            "theatre",
+            "dance around the campfire",
+            "listen to music",
+            "play chess",
+            "watch the fish"
+          ],
+          "structures": [
+            "Were you at the ... yesterday?",
+            "Yes, we were. / No, we weren't.",
+            "What did you do yesterday?",
+            "We ..."
+          ],
+          "phonics": [
+            "cinema",
+            "today"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        },
+        {
+          "unit": 10,
+          "title": "Our school trip",
+          "vocabulary": [
+            "Ba Na Hills",
+            "Bai Dinh Pagoda",
+            "Hoan Kiem Lake",
+            "Suoi Tien Theme Park",
+            "plant trees",
+            "play games",
+            "visit the old buildings",
+            "walk around the lake"
+          ],
+          "structures": [
+            "Did they go to ...?",
+            "Yes, they did. / No, they didn't.",
+            "What did they do there?",
+            "They ..."
+          ],
+          "phonics": [
+            "November",
+            "December"
+          ],
+          "vocabularyGranularity": "listed words",
+          "reviewStatus": "provisional transcription"
+        }
+      ]
+    },
+    "6": {
+      "grade": 6,
+      "units": [
+        {
+          "unit": 1,
+          "title": "My new school",
+          "vocabulary": [
+            "school things",
+            "school activities",
+            "play",
+            "do",
+            "have",
+            "study"
+          ],
+          "structures": [
+            "Present simple",
+            "Adverbs of frequency"
+          ],
+          "phonics": [
+            "/ɑː/",
+            "/ʌ/"
+          ],
+          "vocabularyGranularity": "topic-only",
+          "reviewStatus": "needs word lists"
+        },
+        {
+          "unit": 2,
+          "title": "My house",
+          "vocabulary": [
+            "types of house",
+            "rooms",
+            "furniture"
+          ],
+          "structures": [
+            "Possessive case",
+            "Prepositions of place"
+          ],
+          "phonics": [
+            "/s/",
+            "/z/"
+          ],
+          "vocabularyGranularity": "topic-only",
+          "reviewStatus": "needs word lists"
+        },
+        {
+          "unit": 3,
+          "title": "My friends",
+          "vocabulary": [
+            "body parts",
+            "appearance",
+            "personality adjectives"
+          ],
+          "structures": [
+            "Present continuous"
+          ],
+          "phonics": [
+            "/b/",
+            "/p/"
+          ],
+          "vocabularyGranularity": "topic-only",
+          "reviewStatus": "needs word lists"
+        },
+        {
+          "unit": 4,
+          "title": "My neighbourhood",
+          "vocabulary": [
+            "places in a neighbourhood"
+          ],
+          "structures": [
+            "Comparative adjectives"
+          ],
+          "phonics": [
+            "/ɪ/",
+            "/iː/"
+          ],
+          "vocabularyGranularity": "topic-only",
+          "reviewStatus": "needs word lists"
+        },
+        {
+          "unit": 5,
+          "title": "Natural wonders of Viet Nam",
+          "vocabulary": [
+            "things in nature",
+            "travel items"
+          ],
+          "structures": [
+            "Countable and uncountable nouns",
+            "Must / mustn't"
+          ],
+          "phonics": [
+            "/t/",
+            "/d/"
+          ],
+          "vocabularyGranularity": "topic-only",
+          "reviewStatus": "needs word lists"
+        },
+        {
+          "unit": 6,
+          "title": "Our Tet holiday",
+          "vocabulary": [
+            "things and activities at Tet"
+          ],
+          "structures": [
+            "Should / shouldn't for advice",
+            "Some / any for amount"
+          ],
+          "phonics": [
+            "/s/",
+            "/ʃ/"
+          ],
+          "vocabularyGranularity": "topic-only",
+          "reviewStatus": "needs word lists"
+        }
+      ]
+    }
+  }
+};
+function getBookScope(grade, unit){const book=BOOK_SYLLABUS.books[grade];if(!book||!Number.isInteger(unit)||unit<1||unit>book.units.length)throw new Error('Invalid grade or unit');const units=book.units.slice(0,unit);return {current:units[unit-1],prior:units.slice(0,-1),vocabulary:[...new Set([...(book.starter?.vocabulary||[]),...units.filter(u=>u.vocabularyGranularity==='listed words').flatMap(u=>u.vocabulary)])],structures:[...new Set(units.flatMap(u=>u.structures))],vocabularyTopics:units.filter(u=>u.vocabularyGranularity==='topic-only').flatMap(u=>u.vocabulary)};}
