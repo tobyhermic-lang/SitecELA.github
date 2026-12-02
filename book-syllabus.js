@@ -1034,3 +1034,140 @@ const GS3_EXAM_PROFILE = {
     "Picture tasks require original or licensed visual assets; listening scripts are not supplied."
   ]
 };
+
+/* GS4 exam-derived metadata. */
+const GS4_EXAM_PROFILE = {
+  "source": "User-provided GS4 semester 1 end-of-term tests 1–4",
+  "minutes": 35,
+  "total": 10,
+  "sections": [
+    {
+      "type": "listen-number",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "listen-match",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "listen-complete",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "picture-mcq",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "passage-true-false",
+      "count": 3,
+      "marks": 0.75
+    },
+    {
+      "type": "question-construction",
+      "count": 3,
+      "marks": 0.75
+    },
+    {
+      "type": "paragraph-gap",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "guided-answer-or-word-order",
+      "count": 4,
+      "marks": 1
+    },
+    {
+      "type": "speaking",
+      "count": null,
+      "marks": 2.5
+    }
+  ],
+  "variants": [
+    "Test 4 swaps true-false and question construction",
+    "Test 3 uses word order in section VIII and word-bank paragraph completion"
+  ],
+  "unitFocus": [
+    [
+      "countries",
+      "Where are you from?"
+    ],
+    [
+      "time",
+      "daily routines",
+      "at"
+    ],
+    [
+      "weekdays",
+      "on",
+      "present simple"
+    ],
+    [
+      "birthdays",
+      "months",
+      "in",
+      "want some"
+    ],
+    [
+      "abilities",
+      "can/can't"
+    ],
+    [
+      "school facilities",
+      "there is/are",
+      "how many"
+    ],
+    [
+      "subjects",
+      "timetable"
+    ],
+    [
+      "favourite subjects",
+      "why/because",
+      "want to be"
+    ],
+    [
+      "sports day",
+      "months",
+      "yes/no questions"
+    ],
+    [
+      "holidays",
+      "was/were",
+      "past time expressions"
+    ]
+  ],
+  "cumulativePatterns": [
+    {
+      "minUnit": 3,
+      "pattern": "weekday and daily routine with time"
+    },
+    {
+      "minUnit": 7,
+      "pattern": "school facilities and subject timetable"
+    },
+    {
+      "minUnit": 8,
+      "pattern": "subject preference and future occupation"
+    },
+    {
+      "minUnit": 9,
+      "pattern": "sports day and ability"
+    },
+    {
+      "minUnit": 10,
+      "pattern": "origin, present location and past holiday location"
+    }
+  ],
+  "qualityNotes": [
+    "Use original passages and visuals; source scripts available for reference.",
+    "Accept equivalent grammatical questions and answers; avoid exact-string-only marking.",
+    "Test 1 listening matching script says Sunday while picture label says Friday; do not reproduce mismatch.",
+    "Test 3 passage pronouns are inconsistent; use consistent referents.",
+    "Past lexical verbs and present perfect occur in reading; do not automatically require production."
+  ]
+};
