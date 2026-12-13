@@ -221,7 +221,7 @@ function startPart(){
  if(!queue.length){showReport();return}
  const part=queue.shift();
  current=build(part);
- const min=Number(get('custom').value)||times[part-1]*Number(get('difficulty').value);
+ const min=mode==='adaptive'?times[part-1]*adaptivePlan.stats[part-1].factor:(Number(get('custom').value)||times[part-1]*Number(get('difficulty').value));
  limit=Math.round(min*60);remaining=limit;endAt=Date.now()+limit*1000;used=0;done=false;paused=false;
  get('partHeading').textContent='Part '+part+' of 7 — '+titles[part-1];
  get('timerState').textContent='';get('pause').textContent='Pause';get('pause').disabled=false;
@@ -311,6 +311,32 @@ function renderHistory(el,name){
  el.querySelector('#historyExport').onclick=()=>{const rows=[['Student','Date','Mode','Part','Seconds','Target seconds','Attempted','Total','Score']];readHistory().filter(r=>r.name===sel.value).forEach(r=>r.parts.forEach(p=>rows.push([r.name,r.date,r.mode,p.part,p.used,p.limit,p.attempted,p.total,p.score??''])));const cell=v=>{v=String(v??'');if(/^[\\s]*[=+\\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='flyers-student-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 }
 
+
+let adaptivePlan=null;
+function recommendTraining(){
+ const name=get('student').value.trim()||'Student';
+ const records=readHistory().filter(r=>r.name===name&&r.mode!=='book').slice(-12);
+ const stats=Array.from({length:6},(_,i)=>{
+ const recent=records.flatMap(r=>r.parts.filter(p=>p.part===i+1&&p.score!==null)).slice(-3);
+ const total=recent.reduce((n,p)=>n+p.total,0),attempted=recent.reduce((n,p)=>n+p.attempted,0),correct=recent.reduce((n,p)=>n+p.score,0);
+ const accuracy=pct(correct,attempted),completion=pct(attempted,total),score=pct(correct,total);
+ let factor=1.5,stage='Foundation';
+ if(accuracy!==null&&accuracy>=60){factor=1.25;stage='Development'}
+ if(accuracy!==null&&accuracy>=80&&completion>=90){factor=1;stage='Examination'}
+ if(accuracy!==null&&accuracy>=90&&completion===100&&recent.length>=3&&recent.every(p=>p.attempted===p.total&&p.score/p.total>=.9&&p.used<=times[i]*60)){factor=.85;stage='Advanced'}
+ return {part:i+1,accuracy,completion,score,factor,stage,samples:recent.length};
+ });
+ const observed=stats.filter(p=>p.samples).sort((a,b)=>a.score-b.score||a.completion-b.completion||a.part-b.part);
+ const missing=stats.filter(p=>!p.samples);
+ return {name,stats,selected:(missing.length?missing:observed).slice(0,3),diagnostic:missing.length>0};
+}
+function renderAdaptive(){
+ const plan=recommendTraining(),el=get('adaptivePanel');if(!el)return;
+ const fmt=v=>v===null?'Not assessed':v+'%';
+ el.innerHTML='<h3>Personalized training plan</h3><p>'+ (plan.diagnostic?'Start with unassessed parts to establish a baseline.':'Focus on the three lowest recent overall scores.')+'</p><div style="overflow:auto"><table><thead><tr><th>Part</th><th>Accuracy</th><th>Completion</th><th>Stage</th><th>Practice time</th></tr></thead><tbody>'+plan.stats.map(p=>'<tr><td>'+p.part+(plan.selected.includes(p)?' ★':'')+'</td><td>'+fmt(p.accuracy)+'</td><td>'+fmt(p.completion)+'</td><td>'+p.stage+'</td><td>'+format(Math.round(times[p.part-1]*60*p.factor))+'</td></tr>').join('')+'</tbody></table></div><p class="muted">Based on up to three recent scored attempts per part. Advanced requires three complete, accurate attempts within the standard target. Part 7 is teacher-assessed and excluded.</p><button id="adaptiveStart">Start recommended practice</button>';
+ get('adaptiveStart').onclick=()=>{if(get('mode').value!=='interactive'){get('mode').value='interactive';get('mode').onchange()}adaptivePlan=recommendTraining();clearInterval(interval);results=[];mode='adaptive';queue=adaptivePlan.selected.map(p=>p.part);get('setup').hidden=true;get('report').hidden=true;startPart()};
+}
+
 function showReport(){
  get('timerPanel').hidden=true;get('work').hidden=true;get('report').hidden=false;
  const rows=results.map(r=>'<tr><td>'+r.part+'</td><td>'+format(r.used)+' / '+format(r.limit)+'</td><td>'+r.attempted+' / '+r.total+'</td><td>'+(r.score===null?'Teacher review':r.score+' / '+r.total)+'</td></tr>').join('');
@@ -322,7 +348,7 @@ function showReport(){
  get('printReview').onclick=()=>{document.querySelectorAll('#report details').forEach(e=>e.open=true);window.print()};
  get('retryReview').onclick=()=>{const a=get('retryArea');a.replaceChildren();results.forEach(r=>{const missed=r.details.map((d,i)=>({d,i})).filter(x=>!x.d.ok);if(!missed.length)return;const section=document.createElement('div');section.innerHTML='<h3>Retry Part '+r.part+'</h3>'+r.prompt;missed.forEach(({d,i})=>{const q=r.questions[i],p=document.createElement('div');p.className='question';p.innerHTML='<p>'+safe(q.text)+'</p>';const input=document.createElement(q.choices?'select':'input');if(q.choices){input.add(new Option('Choose…',''));q.choices.forEach(v=>input.add(new Option(v,v)))}const b=document.createElement('button');b.textContent='Check';const feedback=document.createElement('p');b.onclick=()=>{feedback.textContent=(q.accepted||[q.key]).some(k=>input.value.trim().toLowerCase().replace(/’/g,"'")===k.toLowerCase())?'Correct!':'Try again. Clue: '+explain(r.part,q,i)[0]};p.append(input,b,feedback);section.append(p)});a.append(section)});if(!a.children.length)a.textContent='No mistakes to retry.';a.scrollIntoView({block:'start'})};
  get('download').onclick=download;
- get('again').onclick=()=>{get('report').hidden=true;get('setup').hidden=false;window.scrollTo(0,0)};
+ get('again').onclick=()=>{get('report').hidden=true;get('setup').hidden=false;renderAdaptive();window.scrollTo(0,0)};
  performance();
  get('report').scrollIntoView({block:'start'});
 }
@@ -399,7 +425,9 @@ function startExam(){
 }
 
 get('mode').onchange=()=>{const isExam=get('mode').value==='exam';get('bookConfig').hidden=get('mode').value!=='book';['part','difficulty','custom','strict'].forEach(id=>get(id).disabled=isExam);};
+const adaptivePanel=document.createElement('section');adaptivePanel.id='adaptivePanel';adaptivePanel.style.cssText='margin:16px 0;padding:12px;border:1px solid #94a3b8;border-radius:10px';get('start').parentElement.insertAdjacentElement('beforebegin',adaptivePanel);get('student').addEventListener('input',renderAdaptive);renderAdaptive();
 get('start').onclick=()=>{
+ adaptivePlan=null;
  if(get('mode').value==='exam'){startExam();return;}
  if(get('custom').value&&!get('custom').checkValidity()){get('custom').reportValidity();return}
  if(get('mode').value==='book'&&!bookCatalogue().length){alert('Add a book title and valid test count first.');return}
