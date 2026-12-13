@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <h2>Choose your practice</h2>
 <div class="grid">
 <label>Student name<input id="student" autocomplete="name" placeholder="Enter student name"></label>
-<label>Practice type<select id="mode"><option value="interactive">Interactive practice</option><option value="book">Book / paper practice</option></select></label>
+<label>Practice type<select id="mode"><option value="interactive">Interactive practice</option><option value="book">Book / paper practice</option><option value="exam">Full examination (40 minutes)</option></select></label>
 <label>Examination part<select id="part"><option value="0">All seven parts</option></select></label>
 <label>Time difficulty<select id="difficulty"><option value="1">Standard (37 min for all parts)</option><option value="1.4">Beginner (51 min 48 sec)</option><option value=".8">Advanced (29 min 36 sec)</option></select></label>
 <label>Custom time per part (minutes, optional)<input id="custom" type="number" min="0.1" max="120" step="0.1" placeholder="Use difficulty setting"></label>
@@ -64,7 +64,7 @@ Cambridge Sample Papers Volume 2 | 1</textarea>
 <div class="track"><div id="progress"></div></div>
 <div class="row"><button class="secondary" id="pause">Pause</button><button id="finish">Finish this part</button><button class="secondary" id="quit">End session</button></div>
 </section>
-<section id="work" class="card" hidden></section>
+<div id="examNav" class="row" hidden style="margin:12px 0"></div><p id="examStatus" class="muted" hidden></p><section id="work" class="card" hidden></section>
 <section id="report" class="card" hidden></section>
 </main>
 <script>
@@ -301,15 +301,80 @@ function download(){
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='flyers-time-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-get('mode').onchange=()=>get('bookConfig').hidden=get('mode').value!=='book';
+
+let exam=null;
+function examSave(){
+ if(!exam)return;
+ const p=exam.parts[exam.index],now=Math.min(Date.now(),exam.deadline);
+ p.used+=Math.max(0,now-exam.entered);exam.entered=now;
+ p.answers=getAnswers();if(p.story)p.writing=get('story').value;
+}
+function examNav(){
+ const nav=get('examNav');
+ nav.innerHTML=exam.parts.map((p,i)=>{
+ const count=p.story?(wordCount(p.writing)>=20?1:0):p.answers.filter(Boolean).length;
+ const total=p.story?1:p.qs.length;
+ return '<button class="'+(i===exam.index?'':'secondary')+'" data-part="'+i+'" aria-current="'+(i===exam.index?'step':'false')+'">Part '+(i+1)+' · '+count+'/'+total+'</button>';
+ }).join('')+'<button class="secondary" id="examReview">Review progress</button>';
+ nav.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>examSwitch(Number(b.dataset.part)));
+ get('examReview').onclick=()=>{examSave();examNav();get('examStatus').textContent=exam.parts.map((p,i)=>'P'+(i+1)+': '+(p.story?wordCount(p.writing)+' words':p.answers.filter(Boolean).length+'/'+p.qs.length+' answered')).join(' · ');};
+}
+function examSwitch(i){
+ if(Date.now()>=exam.deadline){examSubmit(true);return}
+ if(exam.index>=0)examSave();
+ exam.index=i;exam.entered=Date.now();
+ const p=exam.parts[i];current=p;
+ get('partHeading').textContent='Full examination — Part '+(i+1)+' · '+titles[i]+' · Suggested '+times[i]+' min';
+ const work=get('work');work.hidden=false;work.style.visibility='visible';
+ if(p.story){
+ work.innerHTML='<h2>Part 7 — Story writing</h2><div>'+p.prompt+'</div><textarea id="story" rows="9" style="width:100%" placeholder="Write your story here"></textarea><p id="wordTotal" class="muted"></p>';
+ get('story').value=p.writing;const count=()=>get('wordTotal').textContent=wordCount(get('story').value)+' words';get('story').oninput=count;count();
+ }else if(p.part===2){
+ const choices=p.qs[0].choices;
+ work.innerHTML='<h2>Part 2 — Conversation</h2><p>'+p.prompt+'</p><div class="dialogue-layout"><div>'+p.qs.map((q,j)=>'<div class="question"><p>'+(j+1)+'. '+safe(q.text)+'</p><select data-answer aria-label="Question '+(j+1)+'"><option value="">Choose letter…</option>'+choices.map((v,k)=>'<option value="'+safe(v)+'">'+String.fromCharCode(65+k)+'</option>').join('')+'</select></div>').join('')+'</div><aside class="dialogue-bank">'+choices.map((v,k)=>'<p><strong>'+String.fromCharCode(65+k)+'.</strong> '+safe(v)+'</p>').join('')+'</aside></div>';
+ }else{
+ work.innerHTML='<h2>Part '+p.part+'</h2><div>'+p.prompt+'</div>'+p.qs.map((q,j)=>'<div class="question"><p>'+(j+1)+'. '+safe(q.text)+'</p>'+(q.choices?'<select data-answer aria-label="Question '+(j+1)+'"><option value="">Choose an answer…</option>'+q.choices.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join('')+'</select>':'<input data-answer autocomplete="off" aria-label="Question '+(j+1)+'" placeholder="Type your answer">')+'</div>').join('');
+ }
+ work.querySelectorAll('[data-answer]').forEach((el,j)=>el.value=p.answers[j]||'');
+ const controls=document.createElement('div');controls.className='row';controls.style.marginTop='16px';
+ if(i>0){const b=document.createElement('button');b.className='secondary';b.textContent='Previous part';b.onclick=()=>examSwitch(i-1);controls.append(b)}
+ if(i<6){const b=document.createElement('button');b.textContent='Next part';b.onclick=()=>examSwitch(i+1);controls.append(b)}
+ work.append(controls);examNav();window.scrollTo(0,0);
+}
+function examTick(){
+ if(!exam)return;
+ remaining=Math.max(0,Math.ceil((exam.deadline-Date.now())/1000));setTimer();
+ get('timerState').textContent=remaining<=180?'Final 3 minutes — check your answers.':'One continuous timer · no pauses';
+ if(remaining<=0)examSubmit(true);
+}
+function examSubmit(auto){
+ if(!exam)return;
+ if(!auto&&!confirm('Submit all seven parts now? Unanswered questions will remain blank.'))return;
+ examSave();clearInterval(interval);
+ results=exam.parts.map(p=>{
+ const details=p.qs.map((q,i)=>{const answer=p.answers[i]||'',ok=(q.accepted||[q.key]).some(k=>answer.toLowerCase().replace(/’/g,"'")===k.toLowerCase());return {q:q.text,answer,correct:(q.accepted||[q.key]).join(' / '),ok}});
+ return {part:p.part,used:Math.round(p.used/1000),limit:times[p.part-1]*60,total:p.qs.length||1,attempted:p.story?(wordCount(p.writing)>0?1:0):details.filter(d=>d.answer).length,score:p.story?null:details.filter(d=>d.ok).length,details,book:'',story:p.writing,model:p.model||'',prompt:p.prompt,questions:p.qs};
+ });
+ const elapsed=Math.min(2400,Math.max(0,Math.round((Date.now()-exam.started)/1000)));
+ exam=null;get('examNav').hidden=true;get('examStatus').hidden=true;get('pause').hidden=false;get('quit').hidden=false;get('finish').textContent='Finish this part';showReport();
+ get('report').insertAdjacentHTML('afterbegin','<p><strong>Full examination:</strong> '+format(elapsed)+' / 40:00 · '+(auto?'Time expired':'Submitted by student')+'. Part times below are recommended targets, not separate limits.</p>');
+}
+function startExam(){
+ clearInterval(interval);results=[];mode='exam';const parts=Array.from({length:7},(_,i)=>({...build(i+1),answers:[],writing:'',used:0}));
+ const now=Date.now();exam={parts,index:-1,started:now,deadline:now+2400000,entered:now};
+ limit=2400;remaining=2400;get('setup').hidden=true;get('report').hidden=true;get('timerPanel').hidden=false;get('examNav').hidden=false;get('examStatus').hidden=false;get('examStatus').textContent='';get('pause').hidden=true;get('quit').hidden=true;get('finish').textContent='Submit examination';examSwitch(0);examTick();interval=setInterval(examTick,200);
+}
+
+get('mode').onchange=()=>{const isExam=get('mode').value==='exam';get('bookConfig').hidden=get('mode').value!=='book';['part','difficulty','custom','strict'].forEach(id=>get(id).disabled=isExam);};
 get('start').onclick=()=>{
+ if(get('mode').value==='exam'){startExam();return;}
  if(get('custom').value&&!get('custom').checkValidity()){get('custom').reportValidity();return}
  if(get('mode').value==='book'&&!bookCatalogue().length){alert('Add a book title and valid test count first.');return}
  clearInterval(interval);results=[];mode=get('mode').value;
  queue=get('part').value==='0'?[1,2,3,4,5,6,7]:[Number(get('part').value)];
  get('setup').hidden=true;get('report').hidden=true;startPart();
 };
-get('finish').onclick=()=>finish(false);
+get('finish').onclick=()=>exam?examSubmit(false):finish(false);
 get('pause').onclick=()=>{
  if(done)return;
  if(paused){paused=false;endAt=Date.now()+remaining*1000;get('pause').textContent='Pause';get('work').style.visibility='visible';get('timerState').textContent='';}
