@@ -279,6 +279,38 @@ function finish(auto){
  r.model=current.model||'';r.prompt=current.prompt;r.questions=current.qs;current.finished=true;results.push(r);
  startPart();
 }
+
+const historyKey='flyers-performance-v1';
+function readHistory(){try{const a=JSON.parse(localStorage.getItem(historyKey)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function pct(n,d){return d?Math.round(n/d*100):null}
+function performance(){
+ const name=get('student').value.trim()||'Student';
+ const parts=results.map(r=>({part:r.part,used:r.used,limit:r.limit,total:r.total,attempted:r.attempted,score:r.score}));
+ const graded=parts.filter(p=>p.part!==7&&p.score!==null);
+ const sum=(a,k)=>a.reduce((n,p)=>n+p[k],0);
+ const total=sum(graded,'total'),attempted=sum(graded,'attempted'),correct=sum(graded,'score');
+ const record={name,mode,date:new Date().toISOString(),parts,accuracy:pct(correct,attempted),completion:pct(attempted,total),score:pct(correct,total),used:sum(parts,'used'),correct,wrong:attempted-correct,blank:total-attempted};
+ let history=readHistory(),saved=true;
+ try{history.push(record);history=history.slice(-500);localStorage.setItem(historyKey,JSON.stringify(history))}catch(e){saved=false}
+ const fmt=v=>v===null?'—':v+'%';
+ const panel=document.createElement('section');panel.style.cssText='border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:16px 0';
+ panel.innerHTML='<h3>Performance analysis</h3><p><strong>Accuracy (attempted):</strong> '+fmt(record.accuracy)+' · <strong>Completion:</strong> '+fmt(record.completion)+' · <strong>Overall graded score:</strong> '+fmt(record.score)+'</p><p>'+record.correct+' correct · '+record.wrong+' incorrect · '+record.blank+' unanswered · '+format(record.used)+' active time</p><p class="muted">Part 7 and ungraded paper sections are excluded from these percentages.</p><div style="overflow:auto"><table><thead><tr><th>Part</th><th>Accuracy</th><th>Completion</th><th>Time / target</th><th>Suggested focus</th></tr></thead><tbody>'+parts.map(p=>{
+ const a=pct(p.score,p.attempted),c=pct(p.attempted,p.total);
+ const focus=p.part===7?'Teacher review':p.score===null?'Enter score before analysis':p.attempted<p.total&&p.used>=p.limit*.9?'Practise pacing and review missed items':p.attempted<p.total?'Review skipped items':a<80?'Review grammar / vocabulary errors':p.used>p.limit?'Practise faster completion':'Maintain accuracy';
+ return '<tr><td>'+p.part+'</td><td>'+(p.part===7||p.score===null?'—':fmt(a))+'</td><td>'+(p.part===7?'—':fmt(c))+'</td><td>'+format(p.used)+' / '+format(p.limit)+'</td><td>'+focus+'</td></tr>';
+ }).join('')+'</tbody></table></div><p class="muted">Suggested focus is a heuristic, not a diagnosis. Time alone cannot establish why an answer was wrong.</p><p>'+ (saved?'Session saved on this browser.':'Unable to save history on this browser.')+'</p><div id="historyPanel"></div>';
+ get('report').insertBefore(panel,get('report').children[1]||null);renderHistory(panel.querySelector('#historyPanel'),name);
+}
+function renderHistory(el,name){
+ const all=readHistory(),names=[...new Set(all.map(r=>r.name))].sort();
+ el.innerHTML='<h3>Student history</h3><p class="muted">Local to this browser. Use student codes if the device is shared.</p><select id="historyStudent" aria-label="Student"></select><div id="historyRows"></div><div class="row"><button id="historyExport">Export history CSV</button><button class="secondary" id="historyDelete">Delete selected student history</button></div>';
+ const sel=el.querySelector('#historyStudent');for(const n of names)sel.add(new Option(n,n));if(names.includes(name))sel.value=name;
+ const draw=()=>{const list=readHistory().filter(r=>r.name===sel.value).reverse();el.querySelector('#historyRows').innerHTML='<div style="overflow:auto"><table><thead><tr><th>Date</th><th>Mode</th><th>Accuracy</th><th>Completion</th><th>Score</th><th>Time</th></tr></thead><tbody>'+list.slice(0,30).map(r=>'<tr><td>'+safe(new Date(r.date).toLocaleString())+'</td><td>'+safe(r.mode)+'</td><td>'+(r.accuracy??'—')+'</td><td>'+(r.completion??'—')+'</td><td>'+(r.score??'—')+'</td><td>'+format(r.used)+'</td></tr>').join('')+'</tbody></table></div><p class="muted">Percentages shown as numbers. Compare sessions with the same mode and parts.</p>';};
+ sel.onchange=draw;draw();
+ el.querySelector('#historyDelete').onclick=()=>{if(!sel.value||!confirm('Delete saved history for '+sel.value+' on this browser?'))return;try{localStorage.setItem(historyKey,JSON.stringify(readHistory().filter(r=>r.name!==sel.value)));renderHistory(el,'')}catch(e){alert('Could not delete history')}};
+ el.querySelector('#historyExport').onclick=()=>{const rows=[['Student','Date','Mode','Part','Seconds','Target seconds','Attempted','Total','Score']];readHistory().filter(r=>r.name===sel.value).forEach(r=>r.parts.forEach(p=>rows.push([r.name,r.date,r.mode,p.part,p.used,p.limit,p.attempted,p.total,p.score??''])));const cell=v=>{v=String(v??'');if(/^[\\s]*[=+\\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='flyers-student-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+}
+
 function showReport(){
  get('timerPanel').hidden=true;get('work').hidden=true;get('report').hidden=false;
  const rows=results.map(r=>'<tr><td>'+r.part+'</td><td>'+format(r.used)+' / '+format(r.limit)+'</td><td>'+r.attempted+' / '+r.total+'</td><td>'+(r.score===null?'Teacher review':r.score+' / '+r.total)+'</td></tr>').join('');
@@ -291,6 +323,7 @@ function showReport(){
  get('retryReview').onclick=()=>{const a=get('retryArea');a.replaceChildren();results.forEach(r=>{const missed=r.details.map((d,i)=>({d,i})).filter(x=>!x.d.ok);if(!missed.length)return;const section=document.createElement('div');section.innerHTML='<h3>Retry Part '+r.part+'</h3>'+r.prompt;missed.forEach(({d,i})=>{const q=r.questions[i],p=document.createElement('div');p.className='question';p.innerHTML='<p>'+safe(q.text)+'</p>';const input=document.createElement(q.choices?'select':'input');if(q.choices){input.add(new Option('Choose…',''));q.choices.forEach(v=>input.add(new Option(v,v)))}const b=document.createElement('button');b.textContent='Check';const feedback=document.createElement('p');b.onclick=()=>{feedback.textContent=(q.accepted||[q.key]).some(k=>input.value.trim().toLowerCase().replace(/’/g,"'")===k.toLowerCase())?'Correct!':'Try again. Clue: '+explain(r.part,q,i)[0]};p.append(input,b,feedback);section.append(p)});a.append(section)});if(!a.children.length)a.textContent='No mistakes to retry.';a.scrollIntoView({block:'start'})};
  get('download').onclick=download;
  get('again').onclick=()=>{get('report').hidden=true;get('setup').hidden=false;window.scrollTo(0,0)};
+ performance();
  get('report').scrollIntoView({block:'start'});
 }
 function download(){
