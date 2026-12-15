@@ -196,7 +196,7 @@ function tick(){
  remaining=Math.ceil((endAt-Date.now())/1000);setTimer();
  if(remaining<=0&&get('strict').value==='yes'){
   remaining=0;done=true;clearInterval(interval);get('pause').disabled=true;
-  if(mode==='interactive')finish(true);
+  if(mode==='interactive'||mode==='adaptive')finish(true);
   else get('timerState').textContent='Time is up. Stop writing and enter your paper score, then finish.';
  }
  else if(remaining<0)get('timerState').textContent='Overtime is being recorded.';
@@ -380,7 +380,7 @@ function recoverExam(){
  if(!saved||!Array.isArray(saved.parts)||saved.parts.length!==7||!Number.isInteger(saved.index)||saved.index<0||saved.index>6||!Number.isFinite(saved.deadline)||saved.deadline-saved.started!==2400000)return;
  if(!confirm('Recover the previous examination? Its original deadline still applies. Cancel discards the unfinished session.')){clearExam();return}
  get('student').value=saved.student||'';get('mode').value='exam';get('mode').onchange();mode='exam';results=[];limit=2400;
- exam=saved;const i=exam.index;exam.index=-1;exam.entered=Date.now();
+ exam=saved;const i=exam.index;exam.parts[i].used+=Math.max(0,Math.min(Date.now(),exam.deadline)-Math.min(exam.entered,exam.deadline));exam.index=-1;exam.entered=Date.now();
  examScreen();examSwitch(i,true);examTick();if(exam)interval=setInterval(examTick,200);
 }
 function examScreen(){get('setup').hidden=true;get('report').hidden=true;get('timerPanel').hidden=false;get('examNav').hidden=false;get('examStatus').hidden=false;get('examStatus').textContent='';get('pause').hidden=true;get('quit').hidden=true;get('finish').textContent='Submit examination';}
@@ -444,7 +444,7 @@ function examSubmit(auto){
 function startExam(){
  clearInterval(interval);results=[];mode='exam';const parts=Array.from({length:7},(_,i)=>({...build(i+1),answers:[],writing:'',used:0}));
  const now=Date.now();exam={parts,index:-1,started:now,deadline:now+2400000,entered:now};
- limit=2400;remaining=2400;examScreen();examSwitch(0);examTick();interval=setInterval(examTick,200);
+ limit=2400;remaining=2400;examScreen();examSwitch(0);examTick();if(exam)interval=setInterval(examTick,200);
 }
 
 get('mode').onchange=()=>{const isExam=get('mode').value==='exam';get('bookConfig').hidden=get('mode').value!=='book';['part','difficulty','custom','strict'].forEach(id=>get(id).disabled=isExam);};
