@@ -289,8 +289,8 @@ function performance(){
  const graded=parts.filter(p=>p.part!==7&&p.score!==null);
  const sum=(a,k)=>a.reduce((n,p)=>n+p[k],0);
  const total=sum(graded,'total'),attempted=sum(graded,'attempted'),correct=sum(graded,'score');
- const record={name,mode,date:new Date().toISOString(),parts,accuracy:pct(correct,attempted),completion:pct(attempted,total),score:pct(correct,total),used:sum(parts,'used'),correct,wrong:attempted-correct,blank:total-attempted};
- let history=readHistory(),saved=true;
+ const record={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name,mode,date:new Date().toISOString(),parts,accuracy:pct(correct,attempted),completion:pct(attempted,total),score:pct(correct,total),used:sum(parts,'used'),correct,wrong:attempted-correct,blank:total-attempted};
+ activeAssessmentId=record.id;let history=readHistory(),saved=true;
  try{history.push(record);history=history.slice(-500);localStorage.setItem(historyKey,JSON.stringify(history))}catch(e){saved=false}
  const fmt=v=>v===null?'—':v+'%';
  const panel=document.createElement('section');panel.style.cssText='border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:16px 0';
@@ -338,10 +338,11 @@ function renderAdaptive(){
 }
 
 
+let activeAssessmentId=null;
 function assessmentPanel(){
  const el=document.createElement('section');el.style.cssText='border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:16px 0';
  const expected=[10,5,6,10,7,5,5];
- el.innerHTML='<h3>Cambridge Flyers practice assessment</h3><p class="muted">Teacher assessment — not an official Cambridge certificate.</p><div id="assessmentInputs"></div><p>Part 7: review relevance to all three pictures, story clarity, vocabulary, grammar and spelling before entering a mark out of 5.</p><label>Listening (optional, /25)<input id="assessListening" type="number" min="0" max="25" step="1"></label><label>Speaking (optional teacher mark, /5)<input id="assessSpeaking" type="number" min="0" max="5" step="1"></label><label>Official shields, if independently confirmed (optional)</label><div id="shieldInputs"></div><div id="assessmentSummary"></div><button id="assessmentPrint">Print assessment summary</button>';
+ el.innerHTML='<h3>Cambridge Flyers practice assessment</h3><p class="muted">Teacher assessment — not an official Cambridge certificate.</p><div id="assessmentInputs"></div><p>Part 7: review relevance to all three pictures, story clarity, vocabulary, grammar and spelling before entering a mark out of 5.</p><label>Listening (optional, /25)<input id="assessListening" type="number" min="0" max="25" step="1"></label><label>Speaking (optional teacher mark, /5)<input id="assessSpeaking" type="number" min="0" max="5" step="1"></label><label>Official shields, if independently confirmed (optional)</label><div id="shieldInputs"></div><div id="assessmentSummary"></div><button id="assessmentSave">Save teacher assessment</button><span id="assessmentSaved" role="status"></span><button id="assessmentPrint">Print assessment summary</button>';
  get('report').append(el);
  const inputs=expected.map((max,i)=>{const label=document.createElement('label');label.textContent='Part '+(i+1)+' (/'+max+') ';const input=document.createElement('input');input.type='number';input.min=0;input.max=max;input.step=1;const found=results.find(r=>r.part===i+1&&r.total===max&&r.score!==null);if(found&&i!==6)input.value=found.score;label.append(input);el.querySelector('#assessmentInputs').append(label);return input});
  const shields=['Reading and Writing','Listening','Speaking'].map(n=>{const label=document.createElement('label');label.textContent=n+' ';const input=document.createElement('select');input.add(new Option('Not confirmed',''));for(let i=1;i<=5;i++)input.add(new Option(String(i),String(i)));label.append(input);el.querySelector('#shieldInputs').append(label);return input});
@@ -355,6 +356,8 @@ function assessmentPanel(){
  el.querySelector('#assessmentSummary').innerHTML='<h3>PHIẾU ĐÁNH GIÁ LUYỆN TẬP CAMBRIDGE FLYERS</h3><p>Học viên: <strong>'+safe(get('student').value||'Student')+'</strong></p><table><thead><tr><th>Phần</th><th>Điểm</th></tr></thead><tbody>'+marks.map((v,i)=>'<tr><td>Part '+(i+1)+'</td><td>'+(v===null?'Chưa đánh giá':v+' / '+expected[i])+'</td></tr>').join('')+'</tbody></table><p><strong>Reading and Writing:</strong> '+(total===null?'Chưa đủ điểm':total+' / 48 ('+pct(total,48)+'%)')+'</p><p>Listening: '+(listening===null?'Chưa đánh giá':listening+' / 25')+' · Speaking (điểm luyện tập): '+(speaking===null?'Chưa đánh giá':speaking+' / 5')+'</p><p><strong>Khiên Cambridge đã xác nhận:</strong> '+shields.map((e,i)=>['Reading and Writing','Listening','Speaking'][i]+': '+(e.value?'🛡'.repeat(Number(e.value)):'Chưa xác nhận')).join(' · ')+'</p><h4>I. Điểm mạnh</h4><p>'+(strong.length?'Con đạt kết quả tốt ở '+strong.map(x=>'Part '+(x.i+1)).join(', ')+'.':'Cần thêm kết quả để xác định điểm mạnh.')+'</p><h4>II. Nội dung cần cải thiện</h4>'+(weak.length?'<ul>'+weak.map(x=>'<li>Part '+(x.i+1)+': '+advice[x.i]+'</li>').join('')+'</ul>':'<p>Tiếp tục duy trì luyện tập; bổ sung các phần chưa đánh giá.</p>')+'<h4>III. Đề xuất phối hợp từ gia đình</h4><p>Ba Mẹ có thể hỗ trợ con luyện tập đều đặn, kiểm tra lại lỗi sai và khuyến khích con hoàn thành bài trong thời gian phù hợp.</p><p class="muted">Kết quả luyện tập không thay thế chứng chỉ hoặc kết quả chính thức của Cambridge.</p>';
  }
  el.addEventListener('input',draw);el.addEventListener('change',draw);draw();
+ el.querySelector('#assessmentSave').onclick=()=>{const marks=inputs.map(read),listening=read(el.querySelector('#assessListening')),speaking=read(el.querySelector('#assessSpeaking'));const h=readHistory(),record=h.find(r=>r.id===activeAssessmentId);const status=el.querySelector('#assessmentSaved');if(!record){status.textContent=' No saved session found.';return}record.assessment={marks,listening,speaking,shields:shields.map(e=>e.value?Number(e.value):null),updated:new Date().toISOString()};try{localStorage.setItem(historyKey,JSON.stringify(h));status.textContent=' Saved.'}catch(e){status.textContent=' Storage unavailable.'}};
+
  el.querySelector('#assessmentPrint').onclick=()=>{const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the assessment.');return}w.document.write('<!doctype html><html lang="vi"><meta charset="utf-8"><title>Flyers assessment</title><style>body{font:15px Arial,sans-serif;margin:32px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:6px}</style><body>'+el.querySelector('#assessmentSummary').innerHTML+'</body></html>');w.document.close();w.focus();w.print()};
 }
 
@@ -384,11 +387,24 @@ function download(){
 }
 
 let exam=null;
+const examKey='flyers-active-exam-v1';
+function persistExam(){if(!exam)return;try{sessionStorage.setItem(examKey,JSON.stringify({...exam,student:get('student').value}));}catch(e){get('examStatus').textContent='Recovery storage unavailable; keep this page open.'}}
+function clearExam(){try{sessionStorage.removeItem(examKey)}catch(e){}}
+function recoverExam(){
+ let saved;try{saved=JSON.parse(sessionStorage.getItem(examKey)||'null')}catch(e){return}
+ if(!saved||!Array.isArray(saved.parts)||saved.parts.length!==7||!Number.isInteger(saved.index)||saved.index<0||saved.index>6||!Number.isFinite(saved.deadline)||saved.deadline-saved.started!==2400000)return;
+ if(!confirm('Recover the previous examination? Its original deadline still applies. Cancel discards the unfinished session.')){clearExam();return}
+ get('student').value=saved.student||'';get('mode').value='exam';get('mode').onchange();mode='exam';results=[];limit=2400;
+ exam=saved;const i=exam.index;exam.index=-1;exam.entered=Date.now();
+ examScreen();examSwitch(i,true);examTick();if(exam)interval=setInterval(examTick,200);
+}
+function examScreen(){get('setup').hidden=true;get('report').hidden=true;get('timerPanel').hidden=false;get('examNav').hidden=false;get('examStatus').hidden=false;get('examStatus').textContent='';get('pause').hidden=true;get('quit').hidden=true;get('finish').textContent='Submit examination';}
+
 function examSave(){
- if(!exam)return;
+ if(!exam||exam.index<0)return;
  const p=exam.parts[exam.index],now=Math.min(Date.now(),exam.deadline);
  p.used+=Math.max(0,now-exam.entered);exam.entered=now;
- p.answers=getAnswers();if(p.story)p.writing=get('story').value;
+ p.answers=getAnswers();if(p.story)p.writing=get('story').value;persistExam();
 }
 function examNav(){
  const nav=get('examNav');
@@ -400,8 +416,8 @@ function examNav(){
  nav.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>examSwitch(Number(b.dataset.part)));
  get('examReview').onclick=()=>{examSave();examNav();get('examStatus').textContent=exam.parts.map((p,i)=>'P'+(i+1)+': '+(p.story?wordCount(p.writing)+' words':p.answers.filter(Boolean).length+'/'+p.qs.length+' answered')).join(' · ');};
 }
-function examSwitch(i){
- if(Date.now()>=exam.deadline){examSubmit(true);return}
+function examSwitch(i,recovering=false){
+ if(!recovering&&Date.now()>=exam.deadline){examSubmit(true);return}
  if(exam.index>=0)examSave();
  exam.index=i;exam.entered=Date.now();
  const p=exam.parts[i];current=p;
@@ -420,7 +436,7 @@ function examSwitch(i){
  const controls=document.createElement('div');controls.className='row';controls.style.marginTop='16px';
  if(i>0){const b=document.createElement('button');b.className='secondary';b.textContent='Previous part';b.onclick=()=>examSwitch(i-1);controls.append(b)}
  if(i<6){const b=document.createElement('button');b.textContent='Next part';b.onclick=()=>examSwitch(i+1);controls.append(b)}
- work.append(controls);examNav();window.scrollTo(0,0);
+ work.append(controls);examNav();persistExam();window.scrollTo(0,0);
 }
 function examTick(){
  if(!exam)return;
@@ -437,13 +453,13 @@ function examSubmit(auto){
  return {part:p.part,used:Math.round(p.used/1000),limit:times[p.part-1]*60,total:p.qs.length||1,attempted:p.story?(wordCount(p.writing)>0?1:0):details.filter(d=>d.answer).length,score:p.story?null:details.filter(d=>d.ok).length,details,book:'',story:p.writing,model:p.model||'',prompt:p.prompt,questions:p.qs};
  });
  const elapsed=Math.min(2400,Math.max(0,Math.round((Date.now()-exam.started)/1000)));
- exam=null;get('examNav').hidden=true;get('examStatus').hidden=true;get('pause').hidden=false;get('quit').hidden=false;get('finish').textContent='Finish this part';showReport();
+ clearExam();exam=null;get('examNav').hidden=true;get('examStatus').hidden=true;get('pause').hidden=false;get('quit').hidden=false;get('finish').textContent='Finish this part';showReport();
  get('report').insertAdjacentHTML('afterbegin','<p><strong>Full examination:</strong> '+format(elapsed)+' / 40:00 · '+(auto?'Time expired':'Submitted by student')+'. Part times below are recommended targets, not separate limits.</p>');
 }
 function startExam(){
  clearInterval(interval);results=[];mode='exam';const parts=Array.from({length:7},(_,i)=>({...build(i+1),answers:[],writing:'',used:0}));
  const now=Date.now();exam={parts,index:-1,started:now,deadline:now+2400000,entered:now};
- limit=2400;remaining=2400;get('setup').hidden=true;get('report').hidden=true;get('timerPanel').hidden=false;get('examNav').hidden=false;get('examStatus').hidden=false;get('examStatus').textContent='';get('pause').hidden=true;get('quit').hidden=true;get('finish').textContent='Submit examination';examSwitch(0);examTick();interval=setInterval(examTick,200);
+ limit=2400;remaining=2400;examScreen();examSwitch(0);examTick();interval=setInterval(examTick,200);
 }
 
 get('mode').onchange=()=>{const isExam=get('mode').value==='exam';get('bookConfig').hidden=get('mode').value!=='book';['part','difficulty','custom','strict'].forEach(id=>get(id).disabled=isExam);};
@@ -465,7 +481,7 @@ function teacherDashboard(){
  const select=document.createElement('select');select.setAttribute('aria-label','Select student');names.forEach(n=>select.add(new Option(n,n)));panel.append(select);
  const detail=document.createElement('div');panel.append(detail);
  function draw(){detail.replaceChildren();const n=select.value;if(!n)return;const records=history.filter(r=>r.name===n);const note=document.createElement('textarea');note.placeholder='Teacher observations';note.value=typeof rosterRead()[n]==='string'?rosterRead()[n]:'';const save=document.createElement('button');save.textContent='Save note';save.onclick=()=>{const a=rosterRead();Object.defineProperty(a,n,{value:note.value,enumerable:true,writable:true,configurable:true});try{localStorage.setItem(rosterKey,JSON.stringify(a));save.textContent='Saved'}catch(e){alert('Storage unavailable')}};const assign=document.createElement('button');assign.textContent='Select student for adaptive practice';assign.onclick=()=>{get('student').value=n;renderAdaptive();get('adaptivePanel').scrollIntoView({block:'start'})};detail.append(note,save,assign);
- const chart=document.createElement('div');chart.innerHTML='<h4>Recent full examinations</h4>';const exams=records.filter(r=>r.mode==='exam'&&r.score!==null).slice(-10);for(const r of exams){const row=document.createElement('div');row.style.margin='8px 0';row.innerHTML='<small>'+safe(new Date(r.date).toLocaleDateString())+' — '+r.score+'%</small><div style="height:10px;background:#94a3b833;border-radius:5px"><div style="height:10px;background:#5083c5;border-radius:5px;width:'+Math.max(0,Math.min(100,r.score))+'%"></div></div>';chart.append(row)}if(!exams.length)chart.append('No scored full examinations yet.');detail.append(chart)}
+ const savedAssess=document.createElement('div');savedAssess.innerHTML='<h4>Saved teacher assessments</h4>';for(const r of records.filter(r=>r.assessment).slice(-10).reverse()){const a=r.assessment;const p=document.createElement('p');p.textContent=new Date(r.date).toLocaleDateString()+' · R&W: '+(a.marks.every(v=>v!==null)?a.marks.reduce((x,y)=>x+y,0)+'/48':'Incomplete')+' · Part 7: '+(a.marks[6]??'—')+' / 5 · Listening: '+(a.listening??'—')+' / 25 · Speaking: '+(a.speaking??'—')+' / 5 · Shields: '+a.shields.map(v=>v??'—').join(' / ');savedAssess.append(p)}detail.append(savedAssess);const chart=document.createElement('div');chart.innerHTML='<h4>Recent full examinations</h4>';const exams=records.filter(r=>r.mode==='exam'&&r.score!==null).slice(-10);for(const r of exams){const row=document.createElement('div');row.style.margin='8px 0';row.innerHTML='<small>'+safe(new Date(r.date).toLocaleDateString())+' — '+r.score+'%</small><div style="height:10px;background:#94a3b833;border-radius:5px"><div style="height:10px;background:#5083c5;border-radius:5px;width:'+Math.max(0,Math.min(100,r.score))+'%"></div></div>';chart.append(row)}if(!exams.length)chart.append('No scored full examinations yet.');detail.append(chart)}
  select.onchange=draw;draw();
  const downloadData=(data,name,type)=>{const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
  const csv=document.createElement('button');csv.textContent='Export class CSV';csv.onclick=()=>{const rows=[['Student','Date','Mode','Part','Seconds','Target','Attempted','Total','Score']];readHistory().forEach(r=>r.parts.forEach(p=>rows.push([r.name,r.date,r.mode,p.part,p.used,p.limit,p.attempted,p.total,p.score??''])));const cell=v=>{v=String(v??'');if(/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};downloadData('\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'flyers-class.csv','text/csv;charset=utf-8')};
@@ -485,12 +501,14 @@ get('start').onclick=()=>{
  get('setup').hidden=true;get('report').hidden=true;startPart();
 };
 get('finish').onclick=()=>exam?examSubmit(false):finish(false);
+get('work').addEventListener('input',()=>{if(exam)examSave()});get('work').addEventListener('change',()=>{if(exam)examSave()});window.addEventListener('pagehide',()=>{if(exam)examSave()});
 get('pause').onclick=()=>{
  if(done)return;
  if(paused){paused=false;endAt=Date.now()+remaining*1000;get('pause').textContent='Pause';get('work').style.visibility='visible';get('timerState').textContent='';}
  else{remaining=Math.ceil((endAt-Date.now())/1000);paused=true;get('pause').textContent='Resume';get('work').style.visibility='hidden';get('timerState').textContent='Paused';}
 };
 get('quit').onclick=()=>{if(confirm('End this session and show your results so far?')){clearInterval(interval);queue=[];if(current&&!current.finished)finish(false);else showReport()}};
+recoverExam();
 })();
 </script>
 </body></html>
