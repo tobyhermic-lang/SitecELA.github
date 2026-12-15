@@ -337,6 +337,27 @@ function renderAdaptive(){
  get('adaptiveStart').onclick=()=>{if(get('mode').value!=='interactive'){get('mode').value='interactive';get('mode').onchange()}adaptivePlan=recommendTraining();clearInterval(interval);results=[];mode='adaptive';queue=adaptivePlan.selected.map(p=>p.part);get('setup').hidden=true;get('report').hidden=true;startPart()};
 }
 
+
+function assessmentPanel(){
+ const el=document.createElement('section');el.style.cssText='border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:16px 0';
+ const expected=[10,5,6,10,7,5,5];
+ el.innerHTML='<h3>Cambridge Flyers practice assessment</h3><p class="muted">Teacher assessment — not an official Cambridge certificate.</p><div id="assessmentInputs"></div><p>Part 7: review relevance to all three pictures, story clarity, vocabulary, grammar and spelling before entering a mark out of 5.</p><label>Listening (optional, /25)<input id="assessListening" type="number" min="0" max="25" step="1"></label><label>Speaking (optional teacher mark, /5)<input id="assessSpeaking" type="number" min="0" max="5" step="1"></label><label>Official shields, if independently confirmed (optional)</label><div id="shieldInputs"></div><div id="assessmentSummary"></div><button id="assessmentPrint">Print assessment summary</button>';
+ get('report').append(el);
+ const inputs=expected.map((max,i)=>{const label=document.createElement('label');label.textContent='Part '+(i+1)+' (/'+max+') ';const input=document.createElement('input');input.type='number';input.min=0;input.max=max;input.step=1;const found=results.find(r=>r.part===i+1&&r.total===max&&r.score!==null);if(found&&i!==6)input.value=found.score;label.append(input);el.querySelector('#assessmentInputs').append(label);return input});
+ const shields=['Reading and Writing','Listening','Speaking'].map(n=>{const label=document.createElement('label');label.textContent=n+' ';const input=document.createElement('select');input.add(new Option('Not confirmed',''));for(let i=1;i<=5;i++)input.add(new Option(String(i),String(i)));label.append(input);el.querySelector('#shieldInputs').append(label);return input});
+ const read=e=>e.value!==''&&e.checkValidity()?Number(e.value):null;
+ const advice=['Ôn tập từ vựng theo chủ đề và luyện nhận diện định nghĩa.','Luyện phản hồi phù hợp với ngữ cảnh hội thoại.','Luyện xác định từ loại và liên kết nội dung câu chuyện.','Củng cố cấu trúc ngữ pháp và cách sử dụng từ trong câu.','Luyện tìm thông tin chính xác và nhận diện cách diễn đạt tương đương.','Ôn cụm động từ, giới từ và các cấu trúc thường gặp.','Luyện viết câu chuyện theo trình tự ba tranh, chú ý ngữ pháp và chính tả.'];
+ function draw(){
+ const marks=inputs.map(read),complete=marks.every(v=>v!==null),total=complete?marks.reduce((a,b)=>a+b,0):null;
+ const listening=read(el.querySelector('#assessListening')),speaking=read(el.querySelector('#assessSpeaking'));
+ const weak=marks.map((v,i)=>({v,i})).filter(x=>x.v!==null&&x.v/expected[x.i]<.8).sort((a,b)=>a.v/expected[a.i]-b.v/expected[b.i]).slice(0,3);
+ const strong=marks.map((v,i)=>({v,i})).filter(x=>x.v!==null&&x.v/expected[x.i]>=.8);
+ el.querySelector('#assessmentSummary').innerHTML='<h3>PHIẾU ĐÁNH GIÁ LUYỆN TẬP CAMBRIDGE FLYERS</h3><p>Học viên: <strong>'+safe(get('student').value||'Student')+'</strong></p><table><thead><tr><th>Phần</th><th>Điểm</th></tr></thead><tbody>'+marks.map((v,i)=>'<tr><td>Part '+(i+1)+'</td><td>'+(v===null?'Chưa đánh giá':v+' / '+expected[i])+'</td></tr>').join('')+'</tbody></table><p><strong>Reading and Writing:</strong> '+(total===null?'Chưa đủ điểm':total+' / 48 ('+pct(total,48)+'%)')+'</p><p>Listening: '+(listening===null?'Chưa đánh giá':listening+' / 25')+' · Speaking (điểm luyện tập): '+(speaking===null?'Chưa đánh giá':speaking+' / 5')+'</p><p><strong>Khiên Cambridge đã xác nhận:</strong> '+shields.map((e,i)=>['Reading and Writing','Listening','Speaking'][i]+': '+(e.value?'🛡'.repeat(Number(e.value)):'Chưa xác nhận')).join(' · ')+'</p><h4>I. Điểm mạnh</h4><p>'+(strong.length?'Con đạt kết quả tốt ở '+strong.map(x=>'Part '+(x.i+1)).join(', ')+'.':'Cần thêm kết quả để xác định điểm mạnh.')+'</p><h4>II. Nội dung cần cải thiện</h4>'+(weak.length?'<ul>'+weak.map(x=>'<li>Part '+(x.i+1)+': '+advice[x.i]+'</li>').join('')+'</ul>':'<p>Tiếp tục duy trì luyện tập; bổ sung các phần chưa đánh giá.</p>')+'<h4>III. Đề xuất phối hợp từ gia đình</h4><p>Ba Mẹ có thể hỗ trợ con luyện tập đều đặn, kiểm tra lại lỗi sai và khuyến khích con hoàn thành bài trong thời gian phù hợp.</p><p class="muted">Kết quả luyện tập không thay thế chứng chỉ hoặc kết quả chính thức của Cambridge.</p>';
+ }
+ el.addEventListener('input',draw);el.addEventListener('change',draw);draw();
+ el.querySelector('#assessmentPrint').onclick=()=>{const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the assessment.');return}w.document.write('<!doctype html><html lang="vi"><meta charset="utf-8"><title>Flyers assessment</title><style>body{font:15px Arial,sans-serif;margin:32px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:6px}</style><body>'+el.querySelector('#assessmentSummary').innerHTML+'</body></html>');w.document.close();w.focus();w.print()};
+}
+
 function showReport(){
  get('timerPanel').hidden=true;get('work').hidden=true;get('report').hidden=false;
  const rows=results.map(r=>'<tr><td>'+r.part+'</td><td>'+format(r.used)+' / '+format(r.limit)+'</td><td>'+r.attempted+' / '+r.total+'</td><td>'+(r.score===null?'Teacher review':r.score+' / '+r.total)+'</td></tr>').join('');
@@ -350,6 +371,7 @@ function showReport(){
  get('download').onclick=download;
  get('again').onclick=()=>{get('report').hidden=true;get('setup').hidden=false;renderAdaptive();if(get('teacherDashboard'))teacherDashboard();window.scrollTo(0,0)};
  performance();
+ assessmentPanel();
  get('report').scrollIntoView({block:'start'});
 }
 function download(){
