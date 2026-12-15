@@ -31,6 +31,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:650px){main{padding:14px}.card{padding:16px}.grid{grid-template-columns:1fr}.pictureRow{grid-template-columns:1fr 1fr 1fr}.pic{font-size:35px}header{padding:14px 18px}table{font-size:13px}}
 .dialogue-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.dialogue-bank{position:sticky;top:12px;border:1px solid #cbd5e1;border-radius:12px;padding:12px;overflow-wrap:anywhere}.dialogue-layout select{width:auto;min-width:90px;max-width:100%}.dialogue-bank p{margin:0 0 14px;line-height:1.5}@media(max-width:520px){.dialogue-layout{gap:8px}.dialogue-bank{padding:8px}.dialogue-layout{font-size:14px}.dialogue-layout .question{padding:8px}}
 .word-bank{border:2px solid #94a3b8;border-radius:10px;padding:14px;margin:14px 0;background:#fff}.word-bank-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px;text-align:center}.word-bank-grid span{padding:8px 2px;background:#f1f5f9;border-radius:5px;overflow-wrap:anywhere}@media(max-width:600px){.word-bank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+[hidden]{display:none!important}button,select,input:not([type=checkbox]):not([type=radio]){min-height:44px}img,svg{max-width:100%;height:auto}#examNav button[aria-current=step]{outline:2px solid #172554;outline-offset:2px}#examNav button[data-complete=true]{border-bottom:4px solid #16a34a}#work{overflow-wrap:anywhere}#timerPanel{top:0}#examStatus{overflow-wrap:anywhere}.classroom-guide summary{cursor:pointer;font-weight:700;padding:10px 0}.classroom-guide li{margin:8px 0;line-height:1.5}#teacherDashboard textarea{width:100%;min-height:90px}#teacherDashboard button{margin:4px}
+@media(max-width:650px){main{padding:10px}.card{padding:12px}input,select,textarea{font-size:16px;max-width:100%}#timerPanel{padding:8px 12px;margin:8px 0;border-radius:10px}#timerPanel .clock{font-size:36px;line-height:1.1}#timerPanel .track{margin:5px 0;height:6px}#timerPanel .row{gap:6px}#timerPanel button{font-size:13px;padding:8px;min-height:44px}#partHeading,#timerState{font-size:12px}#examNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#examNav button{font-size:13px;padding:8px}#work .question select,#work .question input{width:100%}.dialogue-layout{display:flex;flex-direction:column-reverse;gap:12px}.dialogue-layout>div,.dialogue-bank{width:100%}.dialogue-bank{position:static;font-size:15px}.dialogue-bank p{margin-bottom:8px}.prompt{padding:12px;line-height:1.65}#report{overflow-x:auto}#teacherDashboard{min-width:0}#work textarea{max-width:100%}.word-bank-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -39,7 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <h1>A2 Flyers · Reading & Writing</h1>
 <p class="muted">Seven independently timed parts. Original practice questions, automatic marking for Parts 1–6, and teacher review for Part 7.</p>
 <section class="card" id="setup">
-<h2>Choose your practice</h2>
+<h2>Choose your practice</h2><details class="classroom-guide"><summary>Student guide / Hướng dẫn học viên</summary><ol><li>Enter your name or student code. Choose a practice mode.</li><li>In a full examination, you have 40 minutes for all seven parts. Move between parts freely.</li><li>Answer every question. Use the final three minutes to review. Write at least 20 words in Part 7.</li><li>Submit only when ready. At zero, the full examination submits automatically.</li></ol><p>Nhập tên hoặc mã học viên, chọn chế độ luyện tập. Bài thi đầy đủ có 40 phút. Kiểm tra lại đáp án trước khi nộp bài.</p></details><details class="classroom-guide"><summary>Teacher guide / Hướng dẫn giáo viên</summary><ol><li>Use consistent student codes on shared devices.</li><li>Open the teacher dashboard to review results and choose adaptive practice.</li><li>After submission, enter Part 7 marks and save the teacher assessment. Enter official shields only if confirmed.</li><li>Export a JSON backup regularly. Restoring a backup replaces local records. Keep backups private.</li></ol><p>Dữ liệu lưu trên trình duyệt; không đồng bộ giữa các thiết bị. Giáo viên nên sao lưu định kỳ.</p></details>
 <div class="grid">
 <label>Student name<input id="student" autocomplete="name" placeholder="Enter student name"></label>
 <label>Practice type<select id="mode"><option value="interactive">Interactive practice</option><option value="book">Book / paper practice</option><option value="exam">Full examination (40 minutes)</option></select></label>
@@ -58,13 +61,13 @@ Cambridge Sample Papers Volume 2 | 1</textarea>
 <p><button id="start">Start random practice</button></p>
 <p class="muted" style="font-size:13px">Suggested part times: 4, 3, 5, 5, 7, 5, and 8 minutes. The remaining 3 minutes of the 40-minute exam are reserved for a final review outside this trainer.</p>
 </section>
-<section class="card" id="timerPanel" hidden aria-live="polite">
+<section class="card" id="timerPanel" hidden>
 <div id="partHeading" style="font-weight:750"></div>
-<div class="row"><div class="clock" id="clock">00:00</div><span id="timerState" class="muted"></span></div>
+<div class="row"><div class="clock" id="clock" role="timer" aria-live="off">00:00</div><span id="timerState" class="muted"></span></div>
 <div class="track"><div id="progress"></div></div>
 <div class="row"><button class="secondary" id="pause">Pause</button><button id="finish">Finish this part</button><button class="secondary" id="quit">End session</button></div>
 </section>
-<div id="examNav" class="row" hidden style="margin:12px 0"></div><p id="examStatus" class="muted" hidden></p><section id="work" class="card" hidden></section>
+<div id="examNav" class="row" hidden style="margin:12px 0"></div><p id="examStatus" role="status" class="muted" hidden></p><section id="work" class="card" hidden></section>
 <section id="report" class="card" hidden></section>
 </main>
 <script>
@@ -396,7 +399,7 @@ function examNav(){
  nav.innerHTML=exam.parts.map((p,i)=>{
  const count=p.story?(wordCount(p.writing)>=20?1:0):p.answers.filter(Boolean).length;
  const total=p.story?1:p.qs.length;
- return '<button class="'+(i===exam.index?'':'secondary')+'" data-part="'+i+'" aria-current="'+(i===exam.index?'step':'false')+'">Part '+(i+1)+' · '+count+'/'+total+'</button>';
+ return '<button class="'+(i===exam.index?'':'secondary')+'" data-part="'+i+'" data-complete="'+(count===total)+'" aria-current="'+(i===exam.index?'step':'false')+'">Part '+(i+1)+' · '+count+'/'+total+'</button>';
  }).join('')+'<button class="secondary" id="examReview">Review progress</button>';
  nav.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>examSwitch(Number(b.dataset.part)));
  get('examReview').onclick=()=>{examSave();examNav();get('examStatus').textContent=exam.parts.map((p,i)=>'P'+(i+1)+': '+(p.story?wordCount(p.writing)+' words':p.answers.filter(Boolean).length+'/'+p.qs.length+' answered')).join(' · ');};
@@ -431,7 +434,7 @@ function examTick(){
 }
 function examSubmit(auto){
  if(!exam)return;
- if(!auto&&!confirm('Submit all seven parts now? Unanswered questions will remain blank.'))return;
+ if(!auto){examSave();const blank=exam.parts.filter(p=>!p.story).reduce((n,p)=>n+p.qs.length-p.answers.filter(Boolean).length,0);const words=wordCount(exam.parts[6].writing);if(!confirm('Submit all seven parts? '+blank+' unanswered questions. Part 7: '+words+' words. You cannot return after submitting.'))return;}
  examSave();clearInterval(interval);
  results=exam.parts.map(p=>{
  const details=p.qs.map((q,i)=>{const answer=p.answers[i]||'',ok=matchesAnswer(q,answer);return {q:q.text,answer,correct:(q.accepted||[q.key]).join(' / '),ok}});
