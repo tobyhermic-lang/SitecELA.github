@@ -1,0 +1,284 @@
+{
+  "book": "Family and Friends 3",
+  "source": "User supplied textbook screenshots",
+  "status": "source extraction; definitions, IPA and question generation pending",
+  "units": [
+    {
+      "unit": 14,
+      "title": "Did you have a good day?",
+      "pages": [
+        110,
+        115
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U14-L1-01",
+          "lesson": 1,
+          "word": "paint",
+          "vi": "Sơn màu"
+        },
+        {
+          "id": "FF3-U14-L1-02",
+          "lesson": 1,
+          "word": "paintbrush",
+          "vi": "Cọ vẽ"
+        },
+        {
+          "id": "FF3-U14-L1-03",
+          "lesson": 1,
+          "word": "calculator",
+          "vi": "Máy tính cầm tay"
+        },
+        {
+          "id": "FF3-U14-L1-04",
+          "lesson": 1,
+          "word": "lunch box",
+          "vi": "Hộp cơm"
+        },
+        {
+          "id": "FF3-U14-L1-05",
+          "lesson": 1,
+          "word": "dictionary",
+          "vi": "Từ điển"
+        },
+        {
+          "id": "FF3-U14-L1-06",
+          "lesson": 1,
+          "word": "PE kit",
+          "vi": "Bộ đồ thể dục"
+        },
+        {
+          "id": "FF3-U14-L1-07",
+          "lesson": 1,
+          "word": "backpack",
+          "vi": "Ba lô"
+        },
+        {
+          "id": "FF3-U14-L1-08",
+          "lesson": 1,
+          "word": "apron",
+          "vi": "Tạp dề"
+        },
+        {
+          "id": "FF3-U14-L4-01",
+          "lesson": 4,
+          "word": "moon",
+          "vi": "Mặt trăng"
+        },
+        {
+          "id": "FF3-U14-L4-02",
+          "lesson": 4,
+          "word": "boot",
+          "vi": "Ủng"
+        },
+        {
+          "id": "FF3-U14-L4-03",
+          "lesson": 4,
+          "word": "blue",
+          "vi": "Xanh dương"
+        },
+        {
+          "id": "FF3-U14-L4-04",
+          "lesson": 4,
+          "word": "glue",
+          "vi": "Keo dán"
+        },
+        {
+          "id": "FF3-U14-L4-05",
+          "lesson": 4,
+          "word": "tune",
+          "vi": "Giai điệu"
+        },
+        {
+          "id": "FF3-U14-L4-06",
+          "lesson": 4,
+          "word": "tube",
+          "vi": "Ống"
+        },
+        {
+          "id": "FF3-U14-L5-01",
+          "lesson": 5,
+          "word": "tent",
+          "vi": "Lều"
+        },
+        {
+          "id": "FF3-U14-L5-02",
+          "lesson": 5,
+          "word": "sleeping bag",
+          "vi": "Túi ngủ"
+        },
+        {
+          "id": "FF3-U14-L5-03",
+          "lesson": 5,
+          "word": "frying pan",
+          "vi": "Chảo rán"
+        },
+        {
+          "id": "FF3-U14-L5-04",
+          "lesson": 5,
+          "word": "matches",
+          "vi": "Diêm"
+        },
+        {
+          "id": "FF3-U14-L5-05",
+          "lesson": 5,
+          "word": "rope",
+          "vi": "Dây thừng"
+        },
+        {
+          "id": "FF3-U14-L5-06",
+          "lesson": 5,
+          "word": "torch",
+          "vi": "Đèn pin"
+        }
+      ],
+      "grammar": [
+        "Did + subject + base verb?",
+        "Yes, ... did / No, ... didn't",
+        "What/Where/When + did"
+      ],
+      "phonics": [
+        "oo",
+        "ue",
+        "u_e"
+      ],
+      "writing": "Sequence words: first, then, next, finally",
+      "reading": "interview"
+    },
+    {
+      "unit": 15,
+      "title": "Our holiday!",
+      "pages": [
+        116,
+        121
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U15-L1-01",
+          "lesson": 1,
+          "word": "suitcase",
+          "vi": "Va li"
+        },
+        {
+          "id": "FF3-U15-L1-02",
+          "lesson": 1,
+          "word": "sun cream",
+          "vi": "Kem chống nắng"
+        },
+        {
+          "id": "FF3-U15-L1-03",
+          "lesson": 1,
+          "word": "towel",
+          "vi": "Khăn tắm"
+        },
+        {
+          "id": "FF3-U15-L1-04",
+          "lesson": 1,
+          "word": "soap",
+          "vi": "Xà phòng"
+        },
+        {
+          "id": "FF3-U15-L1-05",
+          "lesson": 1,
+          "word": "shampoo",
+          "vi": "Dầu gội"
+        },
+        {
+          "id": "FF3-U15-L1-06",
+          "lesson": 1,
+          "word": "hairbrush",
+          "vi": "Lược chải tóc"
+        },
+        {
+          "id": "FF3-U15-L1-07",
+          "lesson": 1,
+          "word": "toothbrush",
+          "vi": "Bàn chải đánh răng"
+        },
+        {
+          "id": "FF3-U15-L1-08",
+          "lesson": 1,
+          "word": "toothpaste",
+          "vi": "Kem đánh răng"
+        },
+        {
+          "id": "FF3-U15-L4-01",
+          "lesson": 4,
+          "word": "book",
+          "vi": "Sách"
+        },
+        {
+          "id": "FF3-U15-L4-02",
+          "lesson": 4,
+          "word": "wool",
+          "vi": "Len"
+        },
+        {
+          "id": "FF3-U15-L4-03",
+          "lesson": 4,
+          "word": "wood",
+          "vi": "Gỗ"
+        },
+        {
+          "id": "FF3-U15-L4-04",
+          "lesson": 4,
+          "word": "hood",
+          "vi": "Mũ trùm đầu"
+        },
+        {
+          "id": "FF3-U15-L4-05",
+          "lesson": 4,
+          "word": "cook",
+          "vi": "Nấu ăn"
+        },
+        {
+          "id": "FF3-U15-L5-01",
+          "lesson": 5,
+          "word": "tomorrow",
+          "vi": "Ngày mai"
+        },
+        {
+          "id": "FF3-U15-L5-02",
+          "lesson": 5,
+          "word": "later",
+          "vi": "Lát nữa"
+        },
+        {
+          "id": "FF3-U15-L5-03",
+          "lesson": 5,
+          "word": "tonight",
+          "vi": "Tối nay"
+        },
+        {
+          "id": "FF3-U15-L5-04",
+          "lesson": 5,
+          "word": "this afternoon",
+          "vi": "Chiều nay"
+        },
+        {
+          "id": "FF3-U15-L5-05",
+          "lesson": 5,
+          "word": "soon",
+          "vi": "Sớm"
+        },
+        {
+          "id": "FF3-U15-L5-06",
+          "lesson": 5,
+          "word": "next week",
+          "vi": "Tuần tới"
+        }
+      ],
+      "grammar": [
+        "be going to + base verb",
+        "Yes/no questions and short answers",
+        "What are you going to do?",
+        "future time expressions"
+      ],
+      "phonics": [
+        "oo /ʊ/"
+      ],
+      "writing": "Email openings and closings; paragraphs and punctuation",
+      "reading": "email"
+    }
+  ]
+}
