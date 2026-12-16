@@ -1,0 +1,965 @@
+{
+  "book": "Family and Friends 3",
+  "source": "User supplied textbook screenshots",
+  "status": "source extraction; Unit 13 partial; definitions, IPA and question generation pending",
+  "units": [
+    {
+      "unit": 7,
+      "title": "Places to go!",
+      "pages": [
+        56,
+        61
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U07-L1-01",
+          "lesson": 1,
+          "word": "café",
+          "vi": "Quán cà phê"
+        },
+        {
+          "id": "FF3-U07-L1-02",
+          "lesson": 1,
+          "word": "library",
+          "vi": "Thư viện"
+        },
+        {
+          "id": "FF3-U07-L1-03",
+          "lesson": 1,
+          "word": "museum",
+          "vi": "Bảo tàng"
+        },
+        {
+          "id": "FF3-U07-L1-04",
+          "lesson": 1,
+          "word": "playground",
+          "vi": "Sân chơi"
+        },
+        {
+          "id": "FF3-U07-L1-05",
+          "lesson": 1,
+          "word": "shopping mall",
+          "vi": "Trung tâm mua sắm"
+        },
+        {
+          "id": "FF3-U07-L1-06",
+          "lesson": 1,
+          "word": "sports centre",
+          "vi": "Trung tâm thể thao"
+        },
+        {
+          "id": "FF3-U07-L1-07",
+          "lesson": 1,
+          "word": "swimming pool",
+          "vi": "Hồ bơi"
+        },
+        {
+          "id": "FF3-U07-L1-08",
+          "lesson": 1,
+          "word": "cinema",
+          "vi": "Rạp chiếu phim"
+        },
+        {
+          "id": "FF3-U07-L4-01",
+          "lesson": 4,
+          "word": "cow",
+          "vi": "Con bò"
+        },
+        {
+          "id": "FF3-U07-L4-02",
+          "lesson": 4,
+          "word": "clown",
+          "vi": "Chú hề"
+        },
+        {
+          "id": "FF3-U07-L4-03",
+          "lesson": 4,
+          "word": "flower",
+          "vi": "Bông hoa"
+        },
+        {
+          "id": "FF3-U07-L4-04",
+          "lesson": 4,
+          "word": "house",
+          "vi": "Ngôi nhà"
+        },
+        {
+          "id": "FF3-U07-L4-05",
+          "lesson": 4,
+          "word": "trousers",
+          "vi": "Quần dài"
+        },
+        {
+          "id": "FF3-U07-L4-06",
+          "lesson": 4,
+          "word": "mouse",
+          "vi": "Con chuột"
+        },
+        {
+          "id": "FF3-U07-L5-01",
+          "lesson": 5,
+          "word": "play",
+          "vi": "Vở kịch"
+        },
+        {
+          "id": "FF3-U07-L5-02",
+          "lesson": 5,
+          "word": "theatre",
+          "vi": "Nhà hát"
+        },
+        {
+          "id": "FF3-U07-L5-03",
+          "lesson": 5,
+          "word": "concert",
+          "vi": "Buổi hòa nhạc"
+        },
+        {
+          "id": "FF3-U07-L5-04",
+          "lesson": 5,
+          "word": "actor",
+          "vi": "Diễn viên"
+        },
+        {
+          "id": "FF3-U07-L5-05",
+          "lesson": 5,
+          "word": "film",
+          "vi": "Phim"
+        },
+        {
+          "id": "FF3-U07-L5-06",
+          "lesson": 5,
+          "word": "singer",
+          "vi": "Ca sĩ"
+        }
+      ],
+      "grammar": [
+        "always/sometimes/never",
+        "in/on/at for time"
+      ],
+      "phonics": [
+        "ow",
+        "ou"
+      ],
+      "writing": "Verbs, adjectives and prepositions",
+      "reading": "film review"
+    },
+    {
+      "unit": 8,
+      "title": "I'd like a melon!",
+      "pages": [
+        62,
+        67
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U08-L1-01",
+          "lesson": 1,
+          "word": "pasta",
+          "vi": "Mì Ý"
+        },
+        {
+          "id": "FF3-U08-L1-02",
+          "lesson": 1,
+          "word": "bread",
+          "vi": "Bánh mì"
+        },
+        {
+          "id": "FF3-U08-L1-03",
+          "lesson": 1,
+          "word": "cereal",
+          "vi": "Ngũ cốc"
+        },
+        {
+          "id": "FF3-U08-L1-04",
+          "lesson": 1,
+          "word": "meat",
+          "vi": "Thịt"
+        },
+        {
+          "id": "FF3-U08-L1-05",
+          "lesson": 1,
+          "word": "melon",
+          "vi": "Dưa"
+        },
+        {
+          "id": "FF3-U08-L1-06",
+          "lesson": 1,
+          "word": "cucumber",
+          "vi": "Dưa chuột"
+        },
+        {
+          "id": "FF3-U08-L1-07",
+          "lesson": 1,
+          "word": "onion",
+          "vi": "Hành tây"
+        },
+        {
+          "id": "FF3-U08-L1-08",
+          "lesson": 1,
+          "word": "lemon",
+          "vi": "Chanh vàng"
+        },
+        {
+          "id": "FF3-U08-L4-01",
+          "lesson": 4,
+          "word": "child",
+          "vi": "Trẻ em"
+        },
+        {
+          "id": "FF3-U08-L4-02",
+          "lesson": 4,
+          "word": "shield",
+          "vi": "Khiên"
+        },
+        {
+          "id": "FF3-U08-L4-03",
+          "lesson": 4,
+          "word": "field",
+          "vi": "Cánh đồng"
+        },
+        {
+          "id": "FF3-U08-L4-04",
+          "lesson": 4,
+          "word": "belt",
+          "vi": "Thắt lưng"
+        },
+        {
+          "id": "FF3-U08-L4-05",
+          "lesson": 4,
+          "word": "quilt",
+          "vi": "Chăn bông"
+        },
+        {
+          "id": "FF3-U08-L4-06",
+          "lesson": 4,
+          "word": "adult",
+          "vi": "Người lớn"
+        },
+        {
+          "id": "FF3-U08-L5-01",
+          "lesson": 5,
+          "word": "potato",
+          "vi": "Khoai tây"
+        },
+        {
+          "id": "FF3-U08-L5-02",
+          "lesson": 5,
+          "word": "butter",
+          "vi": "Bơ"
+        },
+        {
+          "id": "FF3-U08-L5-03",
+          "lesson": 5,
+          "word": "cheese",
+          "vi": "Phô mai"
+        },
+        {
+          "id": "FF3-U08-L5-04",
+          "lesson": 5,
+          "word": "salt",
+          "vi": "Muối"
+        },
+        {
+          "id": "FF3-U08-L5-05",
+          "lesson": 5,
+          "word": "pepper",
+          "vi": "Hạt tiêu"
+        },
+        {
+          "id": "FF3-U08-L5-06",
+          "lesson": 5,
+          "word": "peas",
+          "vi": "Đậu Hà Lan"
+        }
+      ],
+      "grammar": [
+        "Countable and uncountable nouns",
+        "a/an/some",
+        "would like",
+        "Would you like ...?"
+      ],
+      "phonics": [
+        "ld",
+        "lt"
+      ],
+      "writing": "Size adjectives before colour adjectives",
+      "reading": "recipe"
+    },
+    {
+      "unit": 9,
+      "title": "The fastest animal in the world",
+      "pages": [
+        68,
+        73
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U09-L1-01",
+          "lesson": 1,
+          "word": "lake",
+          "vi": "Hồ"
+        },
+        {
+          "id": "FF3-U09-L1-02",
+          "lesson": 1,
+          "word": "mountain",
+          "vi": "Núi"
+        },
+        {
+          "id": "FF3-U09-L1-03",
+          "lesson": 1,
+          "word": "waterfall",
+          "vi": "Thác nước"
+        },
+        {
+          "id": "FF3-U09-L1-04",
+          "lesson": 1,
+          "word": "ocean",
+          "vi": "Đại dương"
+        },
+        {
+          "id": "FF3-U09-L1-05",
+          "lesson": 1,
+          "word": "wide",
+          "vi": "Rộng"
+        },
+        {
+          "id": "FF3-U09-L1-06",
+          "lesson": 1,
+          "word": "big",
+          "vi": "To"
+        },
+        {
+          "id": "FF3-U09-L1-07",
+          "lesson": 1,
+          "word": "deep",
+          "vi": "Sâu"
+        },
+        {
+          "id": "FF3-U09-L1-08",
+          "lesson": 1,
+          "word": "high",
+          "vi": "Cao"
+        },
+        {
+          "id": "FF3-U09-L4-01",
+          "lesson": 4,
+          "word": "sand",
+          "vi": "Cát"
+        },
+        {
+          "id": "FF3-U09-L4-02",
+          "lesson": 4,
+          "word": "pond",
+          "vi": "Ao"
+        },
+        {
+          "id": "FF3-U09-L4-03",
+          "lesson": 4,
+          "word": "plant",
+          "vi": "Cây"
+        },
+        {
+          "id": "FF3-U09-L4-04",
+          "lesson": 4,
+          "word": "tent",
+          "vi": "Lều"
+        },
+        {
+          "id": "FF3-U09-L4-05",
+          "lesson": 4,
+          "word": "lamp",
+          "vi": "Đèn"
+        },
+        {
+          "id": "FF3-U09-L4-06",
+          "lesson": 4,
+          "word": "camp",
+          "vi": "Trại"
+        },
+        {
+          "id": "FF3-U09-L5-01",
+          "lesson": 5,
+          "word": "building",
+          "vi": "Tòa nhà"
+        },
+        {
+          "id": "FF3-U09-L5-02",
+          "lesson": 5,
+          "word": "country",
+          "vi": "Quốc gia"
+        },
+        {
+          "id": "FF3-U09-L5-03",
+          "lesson": 5,
+          "word": "bridge",
+          "vi": "Cầu"
+        },
+        {
+          "id": "FF3-U09-L5-04",
+          "lesson": 5,
+          "word": "river",
+          "vi": "Sông"
+        },
+        {
+          "id": "FF3-U09-L5-05",
+          "lesson": 5,
+          "word": "old",
+          "vi": "Cũ"
+        },
+        {
+          "id": "FF3-U09-L5-06",
+          "lesson": 5,
+          "word": "long",
+          "vi": "Dài"
+        }
+      ],
+      "grammar": [
+        "Comparatives with -er + than",
+        "Superlatives with the + -est"
+      ],
+      "phonics": [
+        "nd",
+        "nt",
+        "mp"
+      ],
+      "writing": "Position of adverbs of frequency",
+      "reading": "article"
+    },
+    {
+      "unit": 10,
+      "title": "In the park!",
+      "pages": [
+        80,
+        85
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U10-L1-01",
+          "lesson": 1,
+          "word": "path",
+          "vi": "Lối đi"
+        },
+        {
+          "id": "FF3-U10-L1-02",
+          "lesson": 1,
+          "word": "grass",
+          "vi": "Cỏ"
+        },
+        {
+          "id": "FF3-U10-L1-03",
+          "lesson": 1,
+          "word": "flowers",
+          "vi": "Hoa"
+        },
+        {
+          "id": "FF3-U10-L1-04",
+          "lesson": 1,
+          "word": "bin",
+          "vi": "Thùng rác"
+        },
+        {
+          "id": "FF3-U10-L1-05",
+          "lesson": 1,
+          "word": "trees",
+          "vi": "Cây"
+        },
+        {
+          "id": "FF3-U10-L1-06",
+          "lesson": 1,
+          "word": "playground",
+          "vi": "Sân chơi"
+        },
+        {
+          "id": "FF3-U10-L1-07",
+          "lesson": 1,
+          "word": "fountain",
+          "vi": "Đài phun nước"
+        },
+        {
+          "id": "FF3-U10-L1-08",
+          "lesson": 1,
+          "word": "litter",
+          "vi": "Rác vứt bừa bãi"
+        },
+        {
+          "id": "FF3-U10-L4-01",
+          "lesson": 4,
+          "word": "rain",
+          "vi": "Mưa"
+        },
+        {
+          "id": "FF3-U10-L4-02",
+          "lesson": 4,
+          "word": "train",
+          "vi": "Tàu hỏa"
+        },
+        {
+          "id": "FF3-U10-L4-03",
+          "lesson": 4,
+          "word": "Monday",
+          "vi": "Thứ Hai"
+        },
+        {
+          "id": "FF3-U10-L4-04",
+          "lesson": 4,
+          "word": "tray",
+          "vi": "Khay"
+        },
+        {
+          "id": "FF3-U10-L4-05",
+          "lesson": 4,
+          "word": "case",
+          "vi": "Va li"
+        },
+        {
+          "id": "FF3-U10-L4-06",
+          "lesson": 4,
+          "word": "race",
+          "vi": "Cuộc đua"
+        },
+        {
+          "id": "FF3-U10-L5-01",
+          "lesson": 5,
+          "word": "shout",
+          "vi": "La hét"
+        },
+        {
+          "id": "FF3-U10-L5-02",
+          "lesson": 5,
+          "word": "chase",
+          "vi": "Đuổi theo"
+        },
+        {
+          "id": "FF3-U10-L5-03",
+          "lesson": 5,
+          "word": "catch",
+          "vi": "Bắt"
+        },
+        {
+          "id": "FF3-U10-L5-04",
+          "lesson": 5,
+          "word": "meet",
+          "vi": "Gặp"
+        },
+        {
+          "id": "FF3-U10-L5-05",
+          "lesson": 5,
+          "word": "cross",
+          "vi": "Băng qua"
+        },
+        {
+          "id": "FF3-U10-L5-06",
+          "lesson": 5,
+          "word": "laugh",
+          "vi": "Cười"
+        }
+      ],
+      "grammar": [
+        "must/mustn't + base verb"
+      ],
+      "phonics": [
+        "ai",
+        "ay",
+        "a_e"
+      ],
+      "writing": "and/or in positive and negative sentences",
+      "reading": "story"
+    },
+    {
+      "unit": 11,
+      "title": "In the museum",
+      "pages": [
+        86,
+        91
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U11-L1-01",
+          "lesson": 1,
+          "word": "ferry",
+          "vi": "Phà"
+        },
+        {
+          "id": "FF3-U11-L1-02",
+          "lesson": 1,
+          "word": "bus",
+          "vi": "Xe buýt"
+        },
+        {
+          "id": "FF3-U11-L1-03",
+          "lesson": 1,
+          "word": "helicopter",
+          "vi": "Trực thăng"
+        },
+        {
+          "id": "FF3-U11-L1-04",
+          "lesson": 1,
+          "word": "motorbike",
+          "vi": "Xe máy"
+        },
+        {
+          "id": "FF3-U11-L1-05",
+          "lesson": 1,
+          "word": "plane",
+          "vi": "Máy bay"
+        },
+        {
+          "id": "FF3-U11-L1-06",
+          "lesson": 1,
+          "word": "taxi",
+          "vi": "Taxi"
+        },
+        {
+          "id": "FF3-U11-L1-07",
+          "lesson": 1,
+          "word": "train",
+          "vi": "Tàu hỏa"
+        },
+        {
+          "id": "FF3-U11-L1-08",
+          "lesson": 1,
+          "word": "tram",
+          "vi": "Tàu điện"
+        },
+        {
+          "id": "FF3-U11-L4-01",
+          "lesson": 4,
+          "word": "ice cream",
+          "vi": "Kem"
+        },
+        {
+          "id": "FF3-U11-L4-02",
+          "lesson": 4,
+          "word": "dream",
+          "vi": "Giấc mơ"
+        },
+        {
+          "id": "FF3-U11-L4-03",
+          "lesson": 4,
+          "word": "queen",
+          "vi": "Nữ hoàng"
+        },
+        {
+          "id": "FF3-U11-L4-04",
+          "lesson": 4,
+          "word": "green",
+          "vi": "Xanh lá"
+        },
+        {
+          "id": "FF3-U11-L4-05",
+          "lesson": 4,
+          "word": "jelly",
+          "vi": "Thạch"
+        },
+        {
+          "id": "FF3-U11-L4-06",
+          "lesson": 4,
+          "word": "happy",
+          "vi": "Vui vẻ"
+        },
+        {
+          "id": "FF3-U11-L5-01",
+          "lesson": 5,
+          "word": "along",
+          "vi": "Dọc theo"
+        },
+        {
+          "id": "FF3-U11-L5-02",
+          "lesson": 5,
+          "word": "through",
+          "vi": "Xuyên qua"
+        },
+        {
+          "id": "FF3-U11-L5-03",
+          "lesson": 5,
+          "word": "in the middle of",
+          "vi": "Ở giữa"
+        },
+        {
+          "id": "FF3-U11-L5-04",
+          "lesson": 5,
+          "word": "at the top of",
+          "vi": "Ở trên đỉnh"
+        },
+        {
+          "id": "FF3-U11-L5-05",
+          "lesson": 5,
+          "word": "between",
+          "vi": "Giữa"
+        },
+        {
+          "id": "FF3-U11-L5-06",
+          "lesson": 5,
+          "word": "inside",
+          "vi": "Bên trong"
+        }
+      ],
+      "grammar": [
+        "There was/were",
+        "There wasn't/weren't",
+        "some/lots of/any",
+        "yesterday/last/ago/then",
+        "Was there ...?"
+      ],
+      "phonics": [
+        "ea",
+        "ee",
+        "y"
+      ],
+      "writing": "Paragraphs for separate topics",
+      "reading": "history poster"
+    },
+    {
+      "unit": 12,
+      "title": "A clever baby!",
+      "pages": [
+        92,
+        97
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U12-L1-01",
+          "lesson": 1,
+          "word": "old",
+          "vi": "Già"
+        },
+        {
+          "id": "FF3-U12-L1-02",
+          "lesson": 1,
+          "word": "young",
+          "vi": "Trẻ"
+        },
+        {
+          "id": "FF3-U12-L1-03",
+          "lesson": 1,
+          "word": "handsome",
+          "vi": "Đẹp trai"
+        },
+        {
+          "id": "FF3-U12-L1-04",
+          "lesson": 1,
+          "word": "pretty",
+          "vi": "Xinh đẹp"
+        },
+        {
+          "id": "FF3-U12-L1-05",
+          "lesson": 1,
+          "word": "short",
+          "vi": "Thấp"
+        },
+        {
+          "id": "FF3-U12-L1-06",
+          "lesson": 1,
+          "word": "tall",
+          "vi": "Cao"
+        },
+        {
+          "id": "FF3-U12-L1-07",
+          "lesson": 1,
+          "word": "shy",
+          "vi": "Nhút nhát"
+        },
+        {
+          "id": "FF3-U12-L1-08",
+          "lesson": 1,
+          "word": "friendly",
+          "vi": "Thân thiện"
+        },
+        {
+          "id": "FF3-U12-L4-01",
+          "lesson": 4,
+          "word": "night",
+          "vi": "Ban đêm"
+        },
+        {
+          "id": "FF3-U12-L4-02",
+          "lesson": 4,
+          "word": "light",
+          "vi": "Ánh sáng"
+        },
+        {
+          "id": "FF3-U12-L4-03",
+          "lesson": 4,
+          "word": "sky",
+          "vi": "Bầu trời"
+        },
+        {
+          "id": "FF3-U12-L4-04",
+          "lesson": 4,
+          "word": "dry",
+          "vi": "Khô"
+        },
+        {
+          "id": "FF3-U12-L4-05",
+          "lesson": 4,
+          "word": "smile",
+          "vi": "Mỉm cười"
+        },
+        {
+          "id": "FF3-U12-L4-06",
+          "lesson": 4,
+          "word": "shine",
+          "vi": "Tỏa sáng"
+        },
+        {
+          "id": "FF3-U12-L5-01",
+          "lesson": 5,
+          "word": "cheerful",
+          "vi": "Vui vẻ"
+        },
+        {
+          "id": "FF3-U12-L5-02",
+          "lesson": 5,
+          "word": "miserable",
+          "vi": "Buồn khổ"
+        },
+        {
+          "id": "FF3-U12-L5-03",
+          "lesson": 5,
+          "word": "relaxed",
+          "vi": "Thư giãn"
+        },
+        {
+          "id": "FF3-U12-L5-04",
+          "lesson": 5,
+          "word": "worried",
+          "vi": "Lo lắng"
+        },
+        {
+          "id": "FF3-U12-L5-05",
+          "lesson": 5,
+          "word": "mean",
+          "vi": "Xấu tính"
+        },
+        {
+          "id": "FF3-U12-L5-06",
+          "lesson": 5,
+          "word": "generous",
+          "vi": "Hào phóng"
+        }
+      ],
+      "grammar": [
+        "was/were/wasn't/weren't",
+        "had/didn't have"
+      ],
+      "phonics": [
+        "igh",
+        "y",
+        "i_e"
+      ],
+      "writing": "and/but; comma before but",
+      "reading": "poem"
+    },
+    {
+      "unit": 13,
+      "title": "The Ancient Egyptians",
+      "pages": [
+        104,
+        107
+      ],
+      "vocabulary": [
+        {
+          "id": "FF3-U13-L1-01",
+          "lesson": 1,
+          "word": "start",
+          "vi": "Bắt đầu"
+        },
+        {
+          "id": "FF3-U13-L1-02",
+          "lesson": 1,
+          "word": "finish",
+          "vi": "Kết thúc"
+        },
+        {
+          "id": "FF3-U13-L1-03",
+          "lesson": 1,
+          "word": "love",
+          "vi": "Yêu thích"
+        },
+        {
+          "id": "FF3-U13-L1-04",
+          "lesson": 1,
+          "word": "hate",
+          "vi": "Ghét"
+        },
+        {
+          "id": "FF3-U13-L1-05",
+          "lesson": 1,
+          "word": "want",
+          "vi": "Muốn"
+        },
+        {
+          "id": "FF3-U13-L1-06",
+          "lesson": 1,
+          "word": "use",
+          "vi": "Sử dụng"
+        },
+        {
+          "id": "FF3-U13-L1-07",
+          "lesson": 1,
+          "word": "laugh",
+          "vi": "Cười"
+        },
+        {
+          "id": "FF3-U13-L1-08",
+          "lesson": 1,
+          "word": "live",
+          "vi": "Sống"
+        },
+        {
+          "id": "FF3-U13-L4-01",
+          "lesson": 4,
+          "word": "snow",
+          "vi": "Tuyết"
+        },
+        {
+          "id": "FF3-U13-L4-02",
+          "lesson": 4,
+          "word": "elbow",
+          "vi": "Khuỷu tay"
+        },
+        {
+          "id": "FF3-U13-L4-03",
+          "lesson": 4,
+          "word": "coat",
+          "vi": "Áo khoác"
+        },
+        {
+          "id": "FF3-U13-L4-04",
+          "lesson": 4,
+          "word": "soap",
+          "vi": "Xà phòng"
+        },
+        {
+          "id": "FF3-U13-L4-05",
+          "lesson": 4,
+          "word": "nose",
+          "vi": "Mũi"
+        },
+        {
+          "id": "FF3-U13-L4-06",
+          "lesson": 4,
+          "word": "stone",
+          "vi": "Hòn đá"
+        }
+      ],
+      "grammar": [
+        "Past simple regular verbs",
+        "didn't + base verb"
+      ],
+      "phonics": [
+        "ow",
+        "oa",
+        "o_e"
+      ],
+      "writing": null,
+      "reading": null,
+      "status": "partial",
+      "missing_lessons": [
+        5,
+        6
+      ]
+    }
+  ]
+}
