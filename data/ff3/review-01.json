@@ -1,0 +1,101 @@
+{
+  "book": "Family and Friends 3",
+  "review": 1,
+  "units": [
+    1,
+    2,
+    3
+  ],
+  "pages": [
+    28,
+    29
+  ],
+  "source": "User supplied screenshot of Review 1",
+  "templates": [
+    {
+      "id": "FF3-R01-E01",
+      "type": "picture_crossword",
+      "items": 8,
+      "skills": [
+        "vocabulary",
+        "spelling"
+      ],
+      "generation": "Use unit vocabulary, picture clues and intersecting answer grid."
+    },
+    {
+      "id": "FF3-R01-E02",
+      "type": "word_bank_passage",
+      "items": 7,
+      "wordBank": [
+        "season",
+        "so",
+        "neither",
+        "camera",
+        "playing",
+        "taking",
+        "country"
+      ],
+      "skills": [
+        "collocations",
+        "reading",
+        "agreement"
+      ],
+      "generation": "Write a new short personal profile with a word bank and one unambiguous answer per blank."
+    },
+    {
+      "id": "FF3-R01-E03",
+      "type": "picture_true_false",
+      "items": 6,
+      "skills": [
+        "countries",
+        "be",
+        "reading"
+      ],
+      "generation": "Create a labeled scene with country flags and names, then true/false statements."
+    },
+    {
+      "id": "FF3-R01-E04",
+      "type": "preference_table_completion",
+      "items": 12,
+      "wordBank": [
+        "like",
+        "likes",
+        "don't like",
+        "doesn't like"
+      ],
+      "skills": [
+        "subject verb agreement",
+        "like + gerund"
+      ],
+      "generation": "Create six profiles or groups with two marked hobby preferences each."
+    },
+    {
+      "id": "FF3-R01-E05",
+      "type": "sentence_picture_matching",
+      "items": 4,
+      "skills": [
+        "can",
+        "permission",
+        "possessive adjectives"
+      ],
+      "generation": "Create four requests or permission questions and four distinct matching scenes."
+    },
+    {
+      "id": "FF3-R01-E06",
+      "type": "phonics_gap_completion",
+      "items": 5,
+      "patterns": [
+        "a_e",
+        "i_e",
+        "o_e",
+        "u_e"
+      ],
+      "skills": [
+        "magic e",
+        "spelling"
+      ],
+      "generation": "Use picture-supported sentences with missing vowel and final e."
+    }
+  ],
+  "status": "template metadata only; original images and answer keys not included"
+}
