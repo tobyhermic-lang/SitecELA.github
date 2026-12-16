@@ -1,7 +1,7 @@
 {
   "book": "Family and Friends 3",
   "source": "User supplied textbook screenshots",
-  "status": "source extraction; Unit 13 partial; definitions, IPA and question generation pending",
+  "status": "source extraction; definitions, IPA and question generation pending",
   "units": [
     {
       "unit": 7,
@@ -856,7 +856,7 @@
       "title": "The Ancient Egyptians",
       "pages": [
         104,
-        107
+        109
       ],
       "vocabulary": [
         {
@@ -942,6 +942,42 @@
           "lesson": 4,
           "word": "stone",
           "vi": "Hòn đá"
+        },
+        {
+          "id": "FF3-U13-L5-01",
+          "lesson": 5,
+          "word": "heavy",
+          "vi": "Nặng"
+        },
+        {
+          "id": "FF3-U13-L5-02",
+          "lesson": 5,
+          "word": "light",
+          "vi": "Nhẹ"
+        },
+        {
+          "id": "FF3-U13-L5-03",
+          "lesson": 5,
+          "word": "hard",
+          "vi": "Cứng"
+        },
+        {
+          "id": "FF3-U13-L5-04",
+          "lesson": 5,
+          "word": "soft",
+          "vi": "Mềm"
+        },
+        {
+          "id": "FF3-U13-L5-05",
+          "lesson": 5,
+          "word": "easy",
+          "vi": "Dễ"
+        },
+        {
+          "id": "FF3-U13-L5-06",
+          "lesson": 5,
+          "word": "difficult",
+          "vi": "Khó"
         }
       ],
       "grammar": [
@@ -953,13 +989,8 @@
         "oa",
         "o_e"
       ],
-      "writing": null,
-      "reading": null,
-      "status": "partial",
-      "missing_lessons": [
-        5,
-        6
-      ]
+      "writing": "One topic per paragraph",
+      "reading": "information poster"
     }
   ]
 }
