@@ -1,0 +1,2379 @@
+{
+  "schemaVersion": 1,
+  "scope": "Stage 4 initial curated subset",
+  "notes": [
+    "Approved means editorial review for this subset, not measured student timing.",
+    "Three-second minimum remains provisional. No Silver or Gold approval yet.",
+    "Original drafts unchanged; use only this separate approved bank for future integration."
+  ],
+  "questions": [
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-1-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 1"
+      },
+      "targetWord": "big",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: big",
+      "answer": "large",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "small"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-1-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 1"
+      },
+      "targetWord": "big",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: big",
+      "answer": "small",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "large"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-2-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 1"
+      },
+      "targetWord": "small",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: small",
+      "answer": "little",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "big"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-2-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 1"
+      },
+      "targetWord": "small",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: small",
+      "answer": "big",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "little"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-3-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 2"
+      },
+      "targetWord": "happy",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: happy",
+      "answer": "cheerful",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "sad"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-3-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 2"
+      },
+      "targetWord": "happy",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: happy",
+      "answer": "sad",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "cheerful"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-4-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 2"
+      },
+      "targetWord": "sad",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: sad",
+      "answer": "unhappy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "happy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-4-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 2"
+      },
+      "targetWord": "sad",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: sad",
+      "answer": "happy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "unhappy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-5-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 3"
+      },
+      "targetWord": "fast",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: fast",
+      "answer": "quick",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "slow"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-5-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 3"
+      },
+      "targetWord": "fast",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: fast",
+      "answer": "slow",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "quick"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-6-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 4"
+      },
+      "targetWord": "hot",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: hot",
+      "answer": "warm",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "cold"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-6-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 4"
+      },
+      "targetWord": "hot",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: hot",
+      "answer": "cold",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "warm"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-7-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 4"
+      },
+      "targetWord": "cold",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: cold",
+      "answer": "chilly",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "hot"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-7-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 4"
+      },
+      "targetWord": "cold",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: cold",
+      "answer": "hot",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "chilly"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-8-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 5"
+      },
+      "targetWord": "easy",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: easy",
+      "answer": "simple",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "hard"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-8-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 5"
+      },
+      "targetWord": "easy",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: easy",
+      "answer": "hard",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "simple"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-9-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 5"
+      },
+      "targetWord": "hard",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: hard",
+      "answer": "difficult",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "easy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-9-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 5"
+      },
+      "targetWord": "hard",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: hard",
+      "answer": "easy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "difficult"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-10-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 6"
+      },
+      "targetWord": "clean",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: clean",
+      "answer": "spotless",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "dirty"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-10-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 6"
+      },
+      "targetWord": "clean",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: clean",
+      "answer": "dirty",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "spotless"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-11-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 6"
+      },
+      "targetWord": "dirty",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: dirty",
+      "answer": "filthy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "clean"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-11-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 6"
+      },
+      "targetWord": "dirty",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: dirty",
+      "answer": "clean",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "filthy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-12-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 7"
+      },
+      "targetWord": "rich",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: rich",
+      "answer": "wealthy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "poor"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-12-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 7"
+      },
+      "targetWord": "rich",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: rich",
+      "answer": "poor",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "wealthy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-13-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 8"
+      },
+      "targetWord": "strong",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: strong",
+      "answer": "powerful",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "weak"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-13-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 8"
+      },
+      "targetWord": "strong",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: strong",
+      "answer": "weak",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "powerful"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-14-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 8"
+      },
+      "targetWord": "weak",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: weak",
+      "answer": "feeble",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "strong"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-14-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 8"
+      },
+      "targetWord": "weak",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: weak",
+      "answer": "strong",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "feeble"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-15-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 9"
+      },
+      "targetWord": "brave",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: brave",
+      "answer": "courageous",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "cowardly"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-15-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 9"
+      },
+      "targetWord": "brave",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: brave",
+      "answer": "cowardly",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "courageous"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-16-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 10"
+      },
+      "targetWord": "kind",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: kind",
+      "answer": "caring",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "cruel"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-16-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 10"
+      },
+      "targetWord": "kind",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: kind",
+      "answer": "cruel",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "caring"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-17-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 11"
+      },
+      "targetWord": "polite",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: polite",
+      "answer": "courteous",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "rude"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-17-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 11"
+      },
+      "targetWord": "polite",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: polite",
+      "answer": "rude",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "courteous"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-18-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 12"
+      },
+      "targetWord": "quiet",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: quiet",
+      "answer": "silent",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "noisy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-18-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 12"
+      },
+      "targetWord": "quiet",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: quiet",
+      "answer": "noisy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "silent"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-19-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 12"
+      },
+      "targetWord": "noisy",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: noisy",
+      "answer": "loud",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "quiet"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-19-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 12"
+      },
+      "targetWord": "noisy",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: noisy",
+      "answer": "quiet",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "loud"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-20-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 14"
+      },
+      "targetWord": "beautiful",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: beautiful",
+      "answer": "pretty",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "ugly"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-20-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 14"
+      },
+      "targetWord": "beautiful",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: beautiful",
+      "answer": "ugly",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "pretty"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-21-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 15"
+      },
+      "targetWord": "smart",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: smart",
+      "answer": "clever",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "stupid"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-21-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 15"
+      },
+      "targetWord": "smart",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: smart",
+      "answer": "stupid",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "clever"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-22-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 16"
+      },
+      "targetWord": "honest",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: honest",
+      "answer": "truthful",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "dishonest"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-22-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 16"
+      },
+      "targetWord": "honest",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: honest",
+      "answer": "dishonest",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "truthful"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-23-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 19"
+      },
+      "targetWord": "neat",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: neat",
+      "answer": "tidy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "messy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-23-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 19"
+      },
+      "targetWord": "neat",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: neat",
+      "answer": "messy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "tidy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-24-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 20"
+      },
+      "targetWord": "safe",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: safe",
+      "answer": "secure",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "dangerous"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-24-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 20"
+      },
+      "targetWord": "safe",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: safe",
+      "answer": "dangerous",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "secure"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-25-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 21"
+      },
+      "targetWord": "healthy",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: healthy",
+      "answer": "fit",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "ill"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-25-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 21"
+      },
+      "targetWord": "healthy",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: healthy",
+      "answer": "ill",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "fit"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-26-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 22"
+      },
+      "targetWord": "tired",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: tired",
+      "answer": "exhausted",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "energetic"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-26-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 22"
+      },
+      "targetWord": "tired",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: tired",
+      "answer": "energetic",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "exhausted"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-27-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 23"
+      },
+      "targetWord": "wet",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: wet",
+      "answer": "damp",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "dry"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-27-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 23"
+      },
+      "targetWord": "wet",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: wet",
+      "answer": "dry",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "damp"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-28-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 25"
+      },
+      "targetWord": "heavy",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: heavy",
+      "answer": "weighty",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "light"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-28-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 25"
+      },
+      "targetWord": "heavy",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: heavy",
+      "answer": "light",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "weighty"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-29-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 27"
+      },
+      "targetWord": "expensive",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: expensive",
+      "answer": "costly",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "cheap"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-29-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 27"
+      },
+      "targetWord": "expensive",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: expensive",
+      "answer": "cheap",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "costly"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-30-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 28"
+      },
+      "targetWord": "interesting",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: interesting",
+      "answer": "fascinating",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "boring"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-30-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 28"
+      },
+      "targetWord": "interesting",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: interesting",
+      "answer": "boring",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "fascinating"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-31-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 29"
+      },
+      "targetWord": "funny",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: funny",
+      "answer": "amusing",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "serious"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-31-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 29"
+      },
+      "targetWord": "funny",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: funny",
+      "answer": "serious",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "amusing"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-32-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 31"
+      },
+      "targetWord": "correct",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: correct",
+      "answer": "accurate",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "wrong"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-32-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 31"
+      },
+      "targetWord": "correct",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: correct",
+      "answer": "wrong",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "accurate"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-33-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 34"
+      },
+      "targetWord": "careful",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: careful",
+      "answer": "cautious",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "careless"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-33-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 34"
+      },
+      "targetWord": "careful",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: careful",
+      "answer": "careless",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "cautious"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-34-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 35"
+      },
+      "targetWord": "generous",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: generous",
+      "answer": "giving",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "stingy"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-34-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 35"
+      },
+      "targetWord": "generous",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: generous",
+      "answer": "stingy",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "giving"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-35-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 39"
+      },
+      "targetWord": "useful",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: useful",
+      "answer": "helpful",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "useless"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-35-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 39"
+      },
+      "targetWord": "useful",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: useful",
+      "answer": "useless",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "helpful"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-36-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 48"
+      },
+      "targetWord": "legal",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: legal",
+      "answer": "lawful",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "illegal"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-36-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 48"
+      },
+      "targetWord": "legal",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: legal",
+      "answer": "illegal",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "lawful"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-37-synonym",
+      "source": {
+        "category": "special",
+        "skill": "closest",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 51"
+      },
+      "targetWord": "pleasant",
+      "wordClass": "adjective",
+      "type": "synonym",
+      "prompt": "Closest: pleasant",
+      "answer": "enjoyable",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "unpleasant"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "REVIEW-SPEC-37-antonym",
+      "source": {
+        "category": "special",
+        "skill": "opposite",
+        "theme": "Adjectives",
+        "reference": "english-runner.html adjectiveClusters group 51"
+      },
+      "targetWord": "pleasant",
+      "wordClass": "adjective",
+      "type": "antonym",
+      "prompt": "Opposite: pleasant",
+      "answer": "unpleasant",
+      "rubric": {
+        "vocabulary": 1,
+        "reasoning": 1,
+        "grammar": 0,
+        "distractors": 0,
+        "reading": 1
+      },
+      "games": {
+        "runner": {
+          "minSeconds": 3,
+          "distractors": [
+            "enjoyable"
+          ]
+        }
+      },
+      "difficulty": "bronze",
+      "reviewStatus": "approved"
+    }
+  ]
+}
