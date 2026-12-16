@@ -1,0 +1,2 @@
+# Account Lab
+Isolated prototype. Open index.html locally. No production integration. The SQL is an untested Supabase migration for a separate test project. Auth provisioning, teacher authorization, server-side challenge verification, game session issuance, inventory and XP remain unimplemented. Never expose the service role key in frontend code. Demo data is not secure or suitable for real students.
