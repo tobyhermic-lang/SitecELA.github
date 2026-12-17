@@ -22,6 +22,9 @@ function validate(q){
  require(nonempty(q.targetWord),"Missing target word");require(nonempty(q.wordClass),"Missing word class");
  require(types.includes(q.type),"Invalid question type");require(nonempty(q.prompt),"Missing prompt");require(nonempty(q.answer),"Missing answer");
  require(levels.includes(q.difficulty),"Invalid difficulty");
+ require(s.category!=="book"||q.difficulty!=="gold","Gold is independent vocabulary only");
+ if(s.category==="general")require(({bronze:"A1",silver:"A2",gold:"B1"})[q.difficulty]===s.cefr,"General vocabulary CEFR must match tier");
+ if(q.difficulty==="gold")require(["meaning","synonym","antonym","word-formation","phrasal-verb","sentence-completion"].includes(q.type),"Gold requires vocabulary-based questions");
  try{require(classify(q.rubric).level===q.difficulty,"Difficulty does not match rubric")}catch(e){errors.push(e.message)}
  require(["draft","approved","rejected"].includes(q.reviewStatus),"Invalid review status");
  const g=q.games||{};require(Object.keys(g).length>0,"Missing game compatibility");
