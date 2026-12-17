@@ -17,3 +17,9 @@ Stage 1 foundation only. Existing game-books.js, syllabus and game engines are u
 - Use SitecQuestionBank.validate(record), validateBank(records), classify(rubric), select(records, filters). Filter by category, difficulty, game, seconds and source scope. Book scope requires explicit unit array. excludeIds accepts previously presented IDs. No automatic cross-book or cross-difficulty fallback.
 - If no eligible questions remain, the future game integration must explicitly handle that state; do not silently introduce unrelated questions.
 - Stage 2 will inventory and classify existing sources, preserving provenance and identifying gaps. No fabricated textbook coverage.
+
+## Revised tier policy
+- Book Training (FF and GS): Bronze and Silver only; Gold is not a required textbook coverage target.
+- General Vocabulary: Bronze A1, Silver A2, Gold B1. Both rubric and CEFR must match; provisional CEFR tags require review.
+- Special Training: Gold is advanced independent vocabulary, not textbook grammar or spelling. Editorial review must confirm vocabulary complexity.
+- Applies to shared schema for Runner and Locksmith; live game panels and legacy banks are not yet migrated. Do not offer unsupported combinations.
