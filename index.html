@@ -2021,7 +2021,7 @@ $("nextAudio").onclick=()=>{audioPage++;renderListening();};
 renderListening();
 const directParams=new URLSearchParams(location.search);
 const directCode=directParams.get("code")||directParams.get("lesson")||directParams.get("id");
-if(directCode){const l=resolveListeningAudio(directCode);if(l&&l.id)playListening(l.id);}
+if(directParams.get("page")!=="shadowing" && directCode){const l=resolveListeningAudio(directCode);if(l&&l.id)playListening(l.id);}
 
 </script>
 
