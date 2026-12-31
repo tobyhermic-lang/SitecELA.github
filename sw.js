@@ -2,7 +2,7 @@
 /* =========================================
    ENGLISH LEARNING HUB
    SERVICE WORKER — GITHUB PAGES
-   Version: 4
+   Version: 5
    ========================================= */
 
 "use strict";
@@ -12,7 +12,7 @@
   Increase CACHE_VERSION whenever you make a
   new service-worker release.
 */
-const CACHE_VERSION = "elh-v4";
+const CACHE_VERSION = "elh-v5";
 
 const APP_CACHE = `${CACHE_VERSION}-app`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
