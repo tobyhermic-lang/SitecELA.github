@@ -576,6 +576,20 @@
       outline-offset: 2px;
     }
 
+
+    .shadowing-item { width:100%; color:inherit; font-family:inherit; transition:.15s; }
+    .shadowing-item[aria-current="true"] { border-color:#2563eb; background:#eff6ff; }
+    .shadowing-item strong { display:block; color:#1d4ed8; font-size:12px; }
+    .shadowing-item p { margin:8px 0 12px; font-weight:650; line-height:1.45; }
+    .shadowing-item:focus-visible { outline:3px solid #60a5fa; outline-offset:2px; }
+    .shadowing-player { max-width:760px; margin:18px auto; }
+    .shadowing-player video { aspect-ratio:1; object-fit:contain; }
+    .shadowing-pagination { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; margin:18px 0; }
+    .shadowing-pagination button:disabled { opacity:.5; cursor:not-allowed; }
+    .shadowing-empty { grid-column:1 / -1; }
+    .shadowing-controls { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+    .shadowing-player[hidden] { display:none; }
+
     /* MOBILE RESPONSIVE */
 
     @media (max-width: 900px) {
@@ -920,33 +934,33 @@
     </section>
 
     <!-- SHADOWING SECTION -->
-
     <section class="page" id="shadowing">
-
       <div class="section-head">
         <h2>Shadowing Practice</h2>
-        <span class="sub">Watch, listen and repeat</span>
+        <span class="sub">390 picture dialogues</span>
       </div>
-
-      <p class="sub">
-        Choose a lesson and practise speaking English.
-      </p>
-
-      <div id="shadowingLessonList" class="shadowing-list"></div>
-
+      <p class="sub">Watch the picture, listen to the mother and child, then repeat during the practice pause.</p>
+      <div class="toolbar">
+        <input class="search" id="shadowingSearch" type="search" placeholder="Search sentence or AH-LIV code" aria-label="Search shadowing videos">
+        <select class="filter" id="shadowingTopic" aria-label="Shadowing topic"><option value="">All topics</option></select>
+      </div>
       <div id="shadowingPlayer" class="shadowing-player" hidden>
-
         <h3 id="shadowingLessonTitle"></h3>
-
-        <video
-          id="shadowingVideo"
-          controls
-          playsinline
-          preload="metadata">
-        </video>
-
+        <video id="shadowingVideo" controls playsinline preload="none" aria-label="Shadowing practice video"></video>
+        <p class="sub" id="shadowingStatus" role="status" aria-live="polite"></p>
+        <div class="shadowing-controls">
+          <button class="secondary" id="previousShadowingLesson" type="button">Previous lesson</button>
+          <button class="secondary" id="replayShadowing" type="button">Replay</button>
+          <button class="secondary" id="nextShadowingLesson" type="button">Next lesson</button>
+        </div>
       </div>
-
+      <p id="shadowingCount" class="sub" aria-live="polite"></p>
+      <div id="shadowingLessonList" class="shadowing-list"></div>
+      <div class="shadowing-pagination">
+        <button class="secondary" id="prevShadowingPage" type="button">Previous page</button>
+        <span id="shadowingPage"></span>
+        <button class="secondary" id="nextShadowingPage" type="button">Next page</button>
+      </div>
     </section>
 
     <!-- QR LOOKUP SECTION -->
@@ -1226,63 +1240,128 @@ function renderCatalogue() {
    SHADOWING LESSON DATA
    ========================================= */
 
-const shadowingLessons = Array.from(
-  { length: 10 },
-  (_, index) => {
-    const number = String(index + 1).padStart(3, "0");
+const shadowingDialogues = [["Let’s sit on the sofa.","Okay, Mom. I'll sit next to you."],["Turn off the TV.","I'll turn it off now."],["Open the curtains.","Okay, it's dark in here."],["Put the cushions back.","I'll put them on the sofa."],["Pick up your toys.","I'll pick them up now."],["Put the toys in the box.","All right, into the box they go."],["Let’s tidy up the room.","I'll start with my toys."],["Please fold the blanket.","I'll fold it neatly."],["Put the remote on the table.","Okay, I'll leave it there."],["Turn down the volume.","Sorry, Mom. Is this better?"],["Can you find my glasses?","I'll look for them."],["Where are my glasses?","They’re on the table."],["Let’s read a book together.","Can we read my favorite story?"],["Turn the page, please.","Okay, what's next?"],["What can you see?","I can see a little dog."],["Let’s water the plant.","I'll get some water."],["Please open the window.","Okay, it's stuffy in here."],["Let some fresh air in.","It feels nicer already."],["Turn on the light.","Okay, now I can see."],["Don’t jump on the sofa.","Sorry, I'll sit down."],["Keep your feet off the table.","Okay, my feet are on the floor."],["Please put the books away.","I'll put them on the shelf."],["Bring me the remote, please.","Here you are, Mom."],["Would you like to watch a cartoon?","Yes, I'd love to."],["Would you like a snack?","Yes, please."],["Would you like another cartoon?","No, thank you."],["Come and sit with me.","I'll sit beside you."],["Give me a big hug.","I love you, Mom!"],["Please don’t run indoors.","Sorry, I'll walk."],["The room looks lovely now.","Yes, it's so tidy!"],["Wake up, sleepyhead!","Good morning, Mom!"],["It’s time to get up.","Okay, I'm getting up."],["Did you sleep well?","Yes, I slept very well."],["Let’s make the bed.","I'll straighten the blanket."],["Fold your blanket.","I'll fold it now."],["Fluff up your pillow.","It's nice and soft now."],["Open the curtains.","Okay, it's bright outside."],["Let the sunshine in.","The room looks brighter now."],["It’s time to get dressed.","I'll choose a shirt."],["Choose your clothes.","I want my blue shirt."],["Which shirt do you want to wear?","The blue one, please."],["Put on your T-shirt.","Okay, I'll put it on."],["Take off your pajamas.","I'll put them in the basket."],["Your shirt is inside out.","Oh, I'll fix it."],["Turn your shirt the right way around.","Is it right now?"],["Can you button your shirt?","Yes, I can do it."],["Pull up your trousers.","Okay, they were slipping down."],["Where are your socks?","They're under my bed."],["Put your dirty clothes in the basket.","I'll put them there now."],["Keep your room tidy.","I'll tidy it every day."],["Put your books on the shelf.","Okay, I'll arrange them neatly."],["Where is your teddy bear?","It's on my bed."],["Don’t leave toys on the floor.","I'll put them in the box."],["It’s time to go to bed.","Can I have a story first?"],["Put on your pajamas.","Okay, I'm getting changed."],["Are you ready for bed?","Yes, I've brushed my teeth."],["Let’s read a bedtime story.","Can we read about a bear?"],["Turn off the light, please.","Good night, Mom."],["Close your eyes and relax.","Okay, I'm feeling sleepy."],["Sweet dreams, my love.","Good night. I love you."],["Come into the kitchen.","I'm coming, Mom."],["Wash your hands first.","I'll use some soap."],["Can you help me, please?","Of course. What can I do?"],["Please get me a bowl.","Here is a bowl."],["Bring me a spoon, please.","Here you are."],["Can you pass me the salt?","Here you go, Mom."],["Let’s wash the vegetables.","I'll help rinse them."],["Rinse the tomatoes, please.","Okay, they're clean now."],["Put the vegetables in the basket.","I'll put them in there."],["Let’s peel the potatoes.","Can I watch you do it?"],["Can you stir the soup?","Yes, if you help me."],["Stir it slowly.","Okay, I'll be careful."],["Be careful. It’s hot.","I'll wait for it to cool."],["Don’t touch the stove.","Okay, I'll stay away."],["The water is boiling.","I can see the bubbles."],["The food smells delicious.","It makes me hungry!"],["I'm making some soup.","What are you cooking, Mom?"],["I’m making some soup.","What are you making, Mom?"],["Would you like to help me cook?","Can I help you cook?"],["Set the timer, please.","How many minutes, Mom?"],["Turn off the tap.","Okay, the water is off."],["Wipe the counter, please.","I'll use this cloth."],["Put the lid on the pot.","Can you help me with the hot pot?"],["The rice is ready.","Can we eat now?"],["Would you like something to drink?","Can I have a glass of water?"],["Here’s your water.","Thank you, Mom."],["Don’t spill the juice.","I'll hold the glass carefully."],["Let’s clean up together.","I'll put the dishes away."],["Put the dishes in the sink.","Okay, I'll carry them carefully."],["Thank you for helping me.","You're welcome, Mom."],["It’s time for breakfast.","I'm hungry already!"],["It’s time for lunch.","What's for lunch?"],["It’s time for dinner.","I'll come right away."],["Come to the table, please.","I'm coming!"],["Wash your hands before eating.","Okay, I'll wash them now."],["Set the table, please.","I'll get the bowls and spoons."],["Put the bowls on the table.","How many bowls do we need?"],["Bring the chopsticks, please.","Here you are, Mom."],["Here’s your spoon and fork.","Thank you. I need both."],["Sit up straight, please.","Okay, I'll sit properly."],["What would you like to eat?","I'd like some chicken."],["What would you like to eat?","I’d like some rice, please."],["Would you like some vegetables?","Yes, I'd like some carrots."],["Would you like some soup?","Yes, please."],["Would you like more rice?","No, thank you."],["Would you like some more?","Just a little more, please."],["Do you like the soup?","This soup is delicious."],["Blow on your food. It’s hot.","I'll wait until it cools."],["Take small bites.","Okay, I'll eat slowly."],["Chew your food well.","I'll chew before I swallow."],["Don’t talk with your mouth full.","Sorry, I'll finish chewing first."],["Please use your spoon.","Okay, I'll use it."],["Don’t play with your food.","Sorry, I'll eat properly."],["Try a little bit first.","Okay, I'll taste it."],["Are you full?","Yes, I've had enough."],["Are you full?","I’m full, Mom."],["Have you finished eating?","May I leave the table?"],["Take your plate to the sink.","Okay, I'll carry it carefully."],["Help me clear the table.","I'll collect the bowls."],["Did you enjoy your dinner?","Thank you for the meal, Mom."],["Let’s go to the bathroom.","Okay, it's bath time."],["Do you need to use the toilet?","Yes, I do."],["Tell me when you need to go.","Okay, I'll tell you."],["Take off your clothes.","I'll put them in the basket."],["Let’s check the water temperature.","Is it warm enough?"],["Is the water too hot?","No, it feels warm."],["How does the water feel?","The water feels just right."],["Get into the bathtub carefully.","Okay, hold my hand, please."],["Don’t splash water everywhere.","Sorry, I'll be careful."],["Wash your body with soap.","I'll wash my body now."],["Rinse off the soap.","Okay, the soap is gone."],["Keep the soap out of your eyes.","I'll close my eyes."],["Wash your arms.","I'll wash both arms."],["Wash your legs and feet.","Okay, even between my toes."],["Let’s wash your hair.","Please help me, Mom."],["Tilt your head back.","Okay, like this?"],["Close your eyes.","I won't open them yet."],["Here’s your shampoo.","Thank you, Mom."],["Rinse your hair well.","Is all the shampoo gone?"],["The bath is finished.","Can I get out now?"],["Stand up slowly.","Okay, I'll hold your hand."],["Watch your step. The floor is slippery.","I'll walk carefully."],["Dry yourself with a towel.","I'll dry my hair too."],["Put on your clean clothes.","Okay, they're nice and clean."],["Hang your towel up.","I'll hang it on the hook."],["Put your dirty clothes in the laundry basket.","I'll put them in there."],["The bathroom is all wet.","Sorry, I splashed some water."],["Wipe up the water, please.","I'll get a cloth."],["Put the shampoo back.","Okay, back on the shelf."],["All clean! Well done!","I feel nice and clean!"],["It’s time to brush your teeth.","I'll get my toothbrush."],["Get your toothbrush.","I've got it, Mom."],["Where is your toothbrush?","It's beside the sink."],["Here’s your toothpaste.","Thanks, Mom."],["Put some toothpaste on your brush.","How much should I use?"],["Just a little bit is enough.","Okay, just a little."],["Wet your toothbrush.","I'll wet it under the tap."],["Open your mouth wide.","Okay, like this?"],["Brush your front teeth.","I'll brush them first."],["Brush your back teeth.","Okay, I'll reach the back."],["Don’t forget your molars.","I'll brush those too."],["Brush the outside of your teeth.","Okay, I'll brush all around."],["Brush the inside, too.","I won't forget the inside."],["Brush your teeth gently.","I'll be gentle."],["Move your brush in small circles.","Like little circles?"],["Brush for two minutes.","Can you set a timer?"],["Don’t rush.","Okay, I'll take my time."],["You’re doing a great job!","Thanks, I'm trying hard."],["Now brush your tongue gently.","Okay, very gently."],["Spit out the toothpaste.","I'll spit it into the sink."],["Don’t swallow it.","Okay, I won't swallow it."],["Rinse your mouth if needed.","Okay, I'll rinse if I need to."],["Wash your toothbrush.","I'll rinse the brush well."],["Shake off the extra water.","Okay, it's not dripping now."],["Put your toothbrush back.","I'll put it in the holder."],["Close the toothpaste cap.","Okay, it's closed."],["Wipe your mouth.","I'll use a towel."],["Show me your clean teeth!","Look, Mom! They're clean!"],["Your smile looks lovely.","Thank you, Mom!"],["Remember to brush twice a day.","In the morning and at night!"],["Do you need to pee?","Yes, I need to go."],["Do you need to poop?","No, not right now."],["Let’s use the toilet.","Okay, let's go."],["Close the door, please.","I'll close it now."],["Pull down your trousers.","Okay, I can do that."],["Sit on the toilet, please.","I'll sit down carefully."],["Take your time.","Okay, I won't hurry."],["Are you finished?","Yes, I'm finished."],["Wipe yourself carefully.","Okay, I'll be careful."],["Use some toilet paper.","I'll take a little paper."],["Put the used paper in the toilet.","Okay, into the toilet."],["Flush the toilet.","I'll flush it now."],["Put the toilet lid down.","Okay, the lid is down."],["Wash your hands with soap.","I'll use soap and water."],["Rub your hands together.","I'll make lots of bubbles."],["Don’t forget between your fingers.","I'll wash there too."],["Rinse your hands well.","Okay, the soap is gone."],["Turn off the tap.","I'll turn it off now."],["Dry your hands with a towel.","My hands are dry now."],["Hang your towel up.","I'll hang it on the hook."],["Is everything okay?","Yes, everything is fine."],["Do you need my help?","No, thanks. I'm okay."],["Would you like me to help?","I can do it myself."],["Would you like some privacy?","Please wait outside."],["The toilet is clean now.","It looks much better."],["Tell me if you need help.","Okay, I'll call you."],["Don’t play with the toilet paper.","Sorry, I'll stop."],["Please keep the floor dry.","I'll wipe up any water."],["Wash your hands every time.","I won't forget, Mom."],["Well done for doing it yourself!","I'm proud of myself!"],["Bring me the dirty clothes.","I'll get them from my room."],["Put them in the laundry basket.","Okay, into the basket."],["Let’s sort the clothes by color.","I'll sort the dark clothes."],["Keep the white clothes separate.","I'll put them in another pile."],["These clothes need washing.","They have dirt on them."],["Put the clothes in the washing machine.","Okay, I'll help you load them."],["Add some detergent.","Can you add it for me, Mom?"],["Close the washing machine door.","Okay, it's closed."],["Press the start button.","Can you show me which button?"],["The washing machine is running.","I can hear it spinning."],["The washing is finished.","Can we take the clothes out?"],["Let’s take the clothes out.","I'll help you, Mom."],["Shake out the clothes.","Okay, I'll shake this shirt."],["Bring the clothes to the drying area.","I'll carry the small basket."],["Can you pass me the clothespins?","Here they are."],["Hang the shirt on the line.","I'll use two clothespins."],["Hang the trousers up.","Okay, next to the shirt."],["Don’t let the clothes touch the ground.","I'll hold them up high."],["Space the clothes out.","I'll leave some space."],["The sun is shining.","It's a lovely day!"],["It’s a windy day.","The clothes are moving in the wind."],["The clothes are drying quickly.","They'll be dry soon."],["Bring the clothes in, please.","I'll bring in the dry ones."],["These clothes are still wet.","Let's leave them out longer."],["This shirt is dry.","I'll take it inside."],["Let’s fold the clothes.","I'll fold the small shirts."],["Match the socks together.","I found a matching pair!"],["Put the folded clothes away.","I'll put mine in the drawer."],["Put the clothespins in the basket.","Okay, they're all in the basket."],["Thank you for helping with the laundry.","You're welcome, Mom."],["Let’s go out to the balcony.","Can we look at the plants?"],["Be careful near the railing.","I'll stay beside you."],["Stay away from the edge.","Okay, I'll stay back."],["Let’s water the plants.","I'll get the watering can."],["Take the watering can.","I've got it, Mom."],["Water this plant, please.","Okay, I'll water it gently."],["Not too much water.","I'll only pour a little."],["Look at the little flowers.","They're so pretty!"],["What color is this flower?","It's yellow."],["The leaves are green.","Yes, they're bright green."],["Can you see the birds?","Yes, there are two birds."],["Listen to the birds singing.","They sound lovely."],["Feel the fresh air.","It feels nice and cool."],["Is it sunny outside?","Yes, it's sunny today."],["Is it windy outside?","It’s a little windy."],["Bring your hat, please.","I'll get my sun hat."],["Don’t lean over the railing.","Okay, I'll stay back."],["Keep the balcony tidy.","I'll help clean it."],["Pick up the fallen leaves.","I'll put them in the bin."],["Put the plant pot back.","Okay, back in its place."],["Let’s sweep the floor.","I'll get the broom."],["Please don’t throw anything outside.","Okay, I won't."],["Look at the view.","I can see lots of houses."],["Can you see the mountains?","Yes, they're far away."],["The sky looks beautiful.","I love those clouds."],["Let’s sit and relax.","Can I sit beside you?"],["Bring your book outside.","I'll bring my storybook."],["It’s getting dark.","The sun is going down."],["Let’s go back inside.","Okay, I'm coming."],["Close the balcony door.","I'll close it carefully."],["Let’s go up to the rooftop.","Okay, I'll stay with you."],["Hold the handrail.","I've got it, Mom."],["Walk slowly on the stairs.","I'll take one step at a time."],["Stay with me, please.","Okay, I'll stay beside you."],["Don’t run on the rooftop.","I'll walk instead."],["Stay away from the edge.","I'll stay well back."],["Let’s look at the sky.","Can we look for shapes in the clouds?"],["Can you see the clouds?","Yes, I can see three."],["That cloud looks like a rabbit.","It has long ears!"],["The sky is blue today.","There aren't many clouds."],["Look at the sunset.","It's orange and pink!"],["The sun is going down.","It's almost nighttime."],["Let’s water the rooftop plants.","I'll help with the small plants."],["Carry the small watering can.","Okay, it's not too heavy."],["Put the empty pots together.","I'll put them in a row."],["Let’s sweep the rooftop.","I'll get the broom."],["Pick up the leaves.","I'll put them in a bag."],["The floor is wet.","I'll walk carefully."],["Be careful not to slip.","Okay, I'll take small steps."],["Bring the cushions inside.","I'll carry one at a time."],["It’s getting windy.","My hair is blowing around."],["Let’s go inside now.","Okay, it's getting cold."],["Please close the door behind you.","I'll close it gently."],["Can you see the moon?","Yes, it's very bright."],["There are stars in the sky.","I can see some twinkling!"],["Let’s count the stars.","One, two, three!"],["Take a deep breath.","That feels relaxing."],["The air feels cool.","Yes, it's nice up here."],["We can come back tomorrow.","I'd like that, Mom."],["Thank you for being careful.","I'll always be careful."],["It’s time to study.","I'll get my books."],["Sit at your desk, please.","Okay, I'm ready to study."],["Take out your books.","I'll take out my English book."],["Open your notebook.","Which page, Mom?"],["Get your pencil ready.","I've sharpened it already."],["Do you have an eraser?","Yes, it's in my pencil case."],["Write your name at the top.","Okay, I'll write it here."],["Read the instructions first.","I'll read them before I start."],["Listen carefully.","Okay, I'm listening."],["Repeat after me.","I'll say it just like you."],["Say it one more time.","Okay, I'll try again."],["Can you spell that word?","Yes, I'll spell it slowly."],["Please write neatly.","I'll make my letters clear."],["Leave a space between words.","Okay, like this?"],["Check your answers.","I'll read them again."],["Try it by yourself first.","Okay, I'll give it a try."],["Do you need some help?","Yes, this question is hard."],["Let’s take a short break.","Can I have some water?"],["Put your pencils back.","I'll put them in my pencil case."],["Keep your desk tidy.","I'll clear away the papers."],["Put your books on the shelf.","Okay, I'll arrange them neatly."],["Finish your homework first.","I'll finish it before I play."],["You’re making good progress.","Thank you, Mom. I'll keep trying."],["Don’t give up.","I'll try one more time."],["Mistakes help us learn.","I'll learn from this mistake."],["Read the sentence aloud.","Okay, I'll read it clearly."],["What does this word mean?","Which word are you asking about?"],["Let’s look it up together.","Can we use the dictionary?"],["Pack your schoolbag.","I'll put my books inside."],["Great work today!","Thank you, Mom!"],["Let’s go into the garden.","Can we see the flowers?"],["Put on your shoes.","I'll put on my trainers."],["Watch where you step.","Okay, I'll look at the ground."],["The grass is wet.","I'll stay on the path."],["Look at that butterfly.","It's so colorful!"],["Can you hear the birds?","Yes, they're singing."],["Let’s water the flowers.","I'll get the watering can."],["Hold the hose carefully.","Okay, I'll hold it with both hands."],["Water the roots, please.","I'll water near the soil."],["Don’t pick the flowers.","Okay, I'll just look at them."],["Smell this flower.","It smells sweet!"],["Can you smell this flower?","What a lovely smell!"],["Let’s pull out the weeds.","I'll help with the small ones."],["Put the leaves in this bag.","Okay, I'll collect them."],["Can you find a small stone?","Here's a little gray stone."],["Let’s sweep the path.","I'll get the broom."],["Put the garden tools away.","I'll put them in the shed."],["Don’t touch that insect.","Okay, I'll just watch it."],["The soil is soft.","It's easy to dig here."],["Look at the tiny seedling.","It's so small!"],["Let’s plant a seed.","Can I make a little hole?"],["Cover it with soil.","I'll cover it gently."],["Give it a little water.","Okay, just a little."],["Plants need sunlight.","That's why we put them in the sun."],["Let’s wash our hands.","I'll use some soap."],["Your hands are muddy.","I'll wash them well."],["Brush the dirt off your shoes.","I'll brush them outside."],["Bring the ball back.","Here it is, Mom."],["Let’s play outside together.","Can we play catch?"],["Time to go back inside.","Okay, I'll bring my ball."],["Take off your shoes, please.","I'll take them off now."],["Put your shoes on the rack.","Okay, they're on the rack."],["Hang your bag up.","I'll hang it on the hook."],["Put your keys in the bowl.","Okay, they're in the bowl."],["Please close the door.","I'll close it gently."],["Open the door carefully.","Okay, I'll open it slowly."],["Who’s at the door?","I think it's Dad."],["Let’s check before opening it.","Okay, let's see who it is."],["Don’t open the door to strangers.","I'll always ask you first."],["We’re going out now.","I'll get my shoes."],["Have you got your bag?","Yes, it's on my back."],["Do you have your water bottle?","Yes, it's in my bag."],["Put on your shoes.","Okay, I'll put them on."],["Tie your shoelaces.","Can you help me tie them?"],["Wear your helmet.","Okay, I'll fasten it."],["Take an umbrella. It might rain.","I'll take the blue one."],["Have you got everything?","Yes, I've got my bag and bottle."],["Let’s lock the door.","Okay, I'll wait for you."],["Stay close to me.","I'll walk beside you."],["Hold my hand.","Okay, I've got your hand."],["Watch your step.","I'll look where I'm going."],["Mind the step.","Okay, I'll step over it."],["Wipe your feet on the mat.","I'll wipe both shoes."],["Welcome home!","I'm happy to be home!"],["How was your day?","It was great, Mom!"],["Put your shoes away.","I'll put them on the rack."],["Hang your coat here.","Okay, I'll hang it up."],["Please keep the entrance tidy.","I'll put everything away."],["Don’t leave your things on the floor.","Sorry, I'll pick them up."],["We’re home safe and sound.","I'm glad we're home, Mom."]];
+const shadowingLessons = shadowingDialogues.map(([mother, child], index) => {
+  const number = String(index + 1).padStart(3, "0");
+  return { id: `AH-LIV-${number}`, title: mother, child,
+    topic: topics[Math.floor(index / 30)],
+    video: `./shadowing/AH-LIV-${number}.mp4` };
+});
+const shadowingPageSize = 30;
+let shadowingPage = 1;
+let activeShadowingIndex = -1;
 
-    return {
-      id: `AH-SHAD-${number}`,
-      title: `Shadowing Lesson ${number}`,
-      video: `./shadowing/AH-SHAD-${number}.mp4`
-    };
-  }
-);
-
-/* DISPLAY SHADOWING LESSON BUTTONS */
+function shadowingMatches() {
+  const query = $("shadowingSearch").value.trim().toLowerCase();
+  const topic = $("shadowingTopic").value;
+  return shadowingLessons.map((lesson, index) => ({lesson, index})).filter(({lesson}) =>
+    (!topic || lesson.topic === topic) &&
+    (!query || (/^\d{1,3}$/.test(query)
+      ? Number(lesson.id.slice(-3)) === Number(query)
+      : [lesson.id, lesson.title, lesson.child, lesson.topic].some(value =>
+          value.toLowerCase().includes(query))))
+  );
+}
 
 function renderShadowingLessons() {
   const list = $("shadowingLessonList");
-
   if (!list) return;
-
-  list.innerHTML = shadowingLessons.map((lesson, index) => `
-    <button
-      class="shadowing-item"
-      type="button"
-      onclick="playShadowingLesson(${index})">
-
-      <strong>${lesson.id}</strong>
-
-      <p>${lesson.title}</p>
-
-      <span class="tag">MP4 Video</span>
-
-    </button>
-  `).join("");
+  const matches = shadowingMatches();
+  const pages = Math.max(1, Math.ceil(matches.length / shadowingPageSize));
+  shadowingPage = Math.min(pages, Math.max(1, shadowingPage));
+  list.replaceChildren();
+  for (const {lesson, index} of matches.slice((shadowingPage - 1) * shadowingPageSize, shadowingPage * shadowingPageSize)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "shadowing-item";
+    button.dataset.index = String(index);
+    if (index === activeShadowingIndex) button.setAttribute("aria-current", "true");
+    const code = document.createElement("strong");
+    code.textContent = lesson.id;
+    const title = document.createElement("p");
+    title.textContent = lesson.title;
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = lesson.topic;
+    button.append(code, title, tag);
+    list.append(button);
+  }
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "sub shadowing-empty";
+    empty.textContent = "No matching videos. Try another code, sentence or topic.";
+    list.append(empty);
+  }
+  $("shadowingCount").textContent = `${matches.length} of ${shadowingLessons.length} videos`;
+  $("shadowingPage").textContent = `Page ${shadowingPage} of ${pages}`;
+  $("prevShadowingPage").disabled = shadowingPage === 1;
+  $("nextShadowingPage").disabled = shadowingPage === pages;
 }
 
-/* PLAY THE SELECTED SHADOWING VIDEO */
-
-function playShadowingLesson(index) {
+function playShadowingLesson(index, autoplay = true) {
   const lesson = shadowingLessons[index];
-
   if (!lesson) return;
-
+  activeShadowingIndex = index;
   const video = $("shadowingVideo");
-
-  $("shadowingLessonTitle").textContent = lesson.title;
-
+  const status = $("shadowingStatus");
   video.pause();
+  $("shadowingLessonTitle").textContent = `${lesson.id} — ${lesson.title}`;
+  $("shadowingPlayer").hidden = false;
+  $("previousShadowingLesson").disabled = index === 0;
+  $("nextShadowingLesson").disabled = index === shadowingLessons.length - 1;
+  status.textContent = "Loading video…";
   video.src = lesson.video;
   video.load();
-
-  $("shadowingPlayer").hidden = false;
-
-  $("shadowingPlayer").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+  // Preserve a direct, shareable link without changing the listening QR lookup.
+  const url = new URL(location.href);
+  url.searchParams.set("page", "shadowing");
+  url.searchParams.set("lesson", lesson.id);
+  history.replaceState(null, "", url);
+  for (const button of $("shadowingLessonList").querySelectorAll(".shadowing-item")) {
+    if (Number(button.dataset.index) === index) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+  $("shadowingPlayer").scrollIntoView({behavior:"smooth", block:"start"});
+  if (autoplay) video.play().catch(() => {
+    if (activeShadowingIndex === index && !video.error)
+      status.textContent = "Press Play to start the lesson.";
   });
+}
+
+function initializeShadowing() {
+  for (const topic of topics) {
+    const option = document.createElement("option");
+    option.value = topic;
+    option.textContent = topic;
+    $("shadowingTopic").append(option);
+  }
+  const reset = () => { shadowingPage = 1; renderShadowingLessons(); };
+  $("shadowingSearch").addEventListener("input", reset);
+  $("shadowingTopic").addEventListener("change", reset);
+  $("prevShadowingPage").addEventListener("click", () => { shadowingPage--; renderShadowingLessons(); });
+  $("nextShadowingPage").addEventListener("click", () => { shadowingPage++; renderShadowingLessons(); });
+  $("shadowingLessonList").addEventListener("click", event => {
+    const button = event.target.closest(".shadowing-item");
+    if (button) playShadowingLesson(Number(button.dataset.index));
+  });
+  $("previousShadowingLesson").addEventListener("click", () => playShadowingLesson(activeShadowingIndex - 1));
+  $("nextShadowingLesson").addEventListener("click", () => playShadowingLesson(activeShadowingIndex + 1));
+  $("replayShadowing").addEventListener("click", () => {
+    const video = $("shadowingVideo");
+    if (video.error) { playShadowingLesson(activeShadowingIndex); return; }
+    video.currentTime = 0;
+    video.play().catch(() => { $("shadowingStatus").textContent = "Press Play to start the lesson."; });
+  });
+  $("shadowingVideo").addEventListener("loadeddata", () => {
+    $("shadowingStatus").textContent = "Watch, listen and repeat.";
+  });
+  $("shadowingVideo").addEventListener("error", () => {
+    $("shadowingStatus").textContent = "This video could not load. Check your connection and press Replay to try again.";
+  });
+  $("shadowingVideo").addEventListener("ended", () => {
+    $("shadowingStatus").textContent = "Well done! Replay or choose another lesson.";
+  });
+  renderShadowingLessons();
 }
 
 /* =========================================
@@ -1292,6 +1371,15 @@ function playShadowingLesson(index) {
 function showPage(page, title, subtitle) {
 
   if (page !== "listening") $("mainAudio").pause();
+  if (page !== "shadowing") {
+    $("shadowingVideo").pause();
+    const current = new URL(location.href);
+    if (current.searchParams.get("page") === "shadowing") {
+      current.searchParams.delete("lesson");
+      current.searchParams.delete("page");
+      history.replaceState(null, "", current);
+    }
+  }
   if (page !== "qr") { $("audio-player").pause(); if (qrScannerRunning) stopQrScanner(); }
   document.querySelectorAll(".page").forEach(section => {
     section.classList.toggle(
@@ -1563,7 +1651,7 @@ window.addEventListener("offline", updateConnection);
 
 renderHome();
 renderCatalogue();
-renderShadowingLessons();
+initializeShadowing();
 updateConnection();
 
 /* =========================================
@@ -1589,6 +1677,15 @@ function openPageFromUrl() {
 
   if (allowedPages.includes(requestedPage)) {
     showPage(requestedPage);
+    if (requestedPage === "shadowing") {
+      const code = (urlParams.get("lesson") || "").toUpperCase();
+      const idx = shadowingLessons.findIndex(lesson => lesson.id === code);
+      if (idx >= 0) {
+        shadowingPage = Math.floor(idx / shadowingPageSize) + 1;
+        renderShadowingLessons();
+        playShadowingLesson(idx, false);
+      }
+    }
   }
 
 }

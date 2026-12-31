@@ -2,7 +2,7 @@
 /* =========================================
    ENGLISH LEARNING HUB
    SERVICE WORKER — GITHUB PAGES
-   Version: 2
+   Version: 3
    ========================================= */
 
 "use strict";
@@ -12,7 +12,7 @@
   Increase CACHE_VERSION whenever you make a
   new service-worker release.
 */
-const CACHE_VERSION = "elh-v2";
+const CACHE_VERSION = "elh-v3";
 
 const APP_CACHE = `${CACHE_VERSION}-app`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
@@ -141,6 +141,11 @@ self.addEventListener("fetch", event => {
 
   /* Do not intercept external websites or CDNs. */
   if (url.origin !== self.location.origin) return;
+
+  // Let the server handle video range requests, seeking and streaming.
+  // Never pre-cache hundreds of shadowing MP4s in visitors' browsers.
+  if (url.pathname.includes("/shadowing/") && url.pathname.endsWith(".mp4")) return;
+  if (request.headers.has("range")) return;
 
   /*
     HTML pages:
